@@ -1,0 +1,240 @@
+# Every project on the site, in the order it appears.
+# status: ready, prerelease, wip, soon, prototype, done, old or archived (names are in statuses.yml).
+# group: an id from groups.yml.
+# portfolio: the last part of its address on zeankurt.vercel.app/projects/. Required: see AGENTS.md.
+# start, start_url: a first step for the home page. Shown while the status is ready or prerelease.
+
+- slug: "clario"
+  portfolio: "clario"
+  start: "Install Clario on Windows"
+  start_url: "/docs/clario/install/"
+  name: "Clario"
+  group: "products"
+  line: "Checks one spreadsheet against another and gives you a PDF of every difference."
+  status: "prerelease"
+  year: 2026
+  stack: ["Tauri", "React", "TypeScript", "FastAPI", "SQLite"]
+  repo: "zekuuu/clario"
+  download: "https://github.com/zekuuu/clario/releases/download/v0.1.1/Clario_0.1.1_x64-setup.exe"
+  download_label: "Download for Windows"
+
+- slug: "zen-bot"
+  portfolio: "zen-bot"
+  start: "Add Zen Bot to a Discord server"
+  start_url: "/docs/zen-bot/"
+  name: "Zen Bot"
+  group: "tools"
+  line: "A Discord bot you host yourself, for building embeds and watching role counts."
+  status: "ready"
+  year: 2026
+  role: "Developer"
+  stack: ["Node.js", "discord.js", "SQLite"]
+  repo: "zekuuu/zen-bot"
+
+- slug: "nextjs-supabase-template"
+  portfolio: "nextjs-supabase-template"
+  start: "Start a Next.js and Supabase app"
+  start_url: "/docs/nextjs-supabase-template/"
+  name: "Next.js + Supabase template"
+  group: "tools"
+  line: "A starting point for one Next.js app with Supabase for login, data and files."
+  status: "ready"
+  year: 2026
+  role: "Author"
+  stack: ["Next.js 16", "TypeScript", "Tailwind CSS", "Supabase"]
+  repo: "zekuuu/nextjs-supabase-template"
+
+- slug: "nextjs-laravel-template"
+  portfolio: "nextjs-laravel-template"
+  start: "Start a Next.js and Laravel app"
+  start_url: "/docs/nextjs-laravel-template/"
+  name: "Next.js + Laravel template"
+  group: "tools"
+  line: "A Next.js client and a Laravel API in one repository, ready for Sanctum."
+  status: "ready"
+  year: 2026
+  role: "Author"
+  stack: ["Next.js 16", "Laravel 13", "TypeScript", "Tailwind CSS 4"]
+  repo: "zekuuu/nextjs-laravel-template"
+
+- slug: "stitchybot"
+  portfolio: "stitchybot"
+  name: "StitchyBot"
+  group: "tools"
+  line: "An old Aoi.js starter for Discord bots."
+  status: "old"
+  year: 2022
+  role: "Author"
+  stack: ["Aoi.js", "Node.js"]
+  repo: "zekuuu/StitchyBot"
+
+- slug: "cliniq"
+  portfolio: "cliniq"
+  name: "CLINIQ"
+  group: "systems"
+  line: "Clinic records, visits, medicine stock and reports for a school with one nurse."
+  status: "wip"
+  year: 2026
+  role: "Lead Developer"
+  stack: ["React", "TypeScript", "Vite", "Laravel 13", "MariaDB"]
+  repo: "zekuuu/cliniq"
+  team: true
+
+- slug: "salikop"
+  portfolio: "salikop"
+  name: "Salikop"
+  group: "systems"
+  line: "Campus organizations, memberships and event registration in one place."
+  status: "archived"
+  year: 2026
+  role: "Lead Developer"
+  stack: ["Next.js 16", "Laravel 13", "MySQL", "TypeScript"]
+  repo: "zekuuu/Centralized-Campus-Org-Event-Management"
+  team: true
+
+- slug: "dalisay"
+  portfolio: "dalisay"
+  name: "Dalisay"
+  group: "systems"
+  line: "Plans rooms, class schedules and teaching loads. Room requests do not work yet."
+  status: "done"
+  year: 2026
+  role: "Lead Backend Developer"
+  stack: ["Next.js", "Laravel 13", "MySQL", "Sanctum"]
+  repo: "kurtmccarver/Automated-Faculty-Load-Room-Scheduler"
+  team: true
+  team_repo: true
+
+- slug: "lf-hub"
+  portfolio: "lost-and-found-hub"
+  name: "LF Hub"
+  group: "systems"
+  line: "A campus lost and found where people post what they picked up."
+  status: "done"
+  year: 2025
+  role: "Full-Stack Developer"
+  stack: ["Next.js", "Supabase", "Tailwind CSS"]
+  repo: "zekuuu/Lost-N-Found"
+  team: true
+
+- slug: "kokconnect"
+  portfolio: "kokconnect"
+  name: "KokConnect"
+  group: "systems"
+  line: "Food ordering for Kuya Kok’s, from the menu to following the delivery."
+  status: "archived"
+  year: 2026
+  role: "Lead Developer"
+  stack: ["Next.js 16", "React 19", "TypeScript", "Leaflet"]
+  repo: "zekuuu/kokconnect"
+  team: true
+
+- slug: "aurum"
+  portfolio: "aurum"
+  name: "Aurum"
+  group: "hackathons"
+  line: "Credit profiles for wallets and AI agents, on the Casper test network."
+  status: "prototype"
+  year: 2026
+  role: "Smart Contract Developer"
+  stack: ["Rust", "Odra", "Python", "FastAPI", "Next.js"]
+  repo: "kuwarte/aurum"
+  team: true
+  team_repo: true
+
+- slug: "beavr"
+  portfolio: "beavr"
+  name: "Beavr"
+  group: "hackathons"
+  line: "Book a nearby electrician, plumber or caregiver and follow the job on a map."
+  status: "archived"
+  year: 2026
+  role: "Frontend Developer"
+  stack: ["Next.js 16", "TypeScript", "Supabase", "Leaflet"]
+  repo: "kurtmccarver/Beavr"
+  team: true
+  team_repo: true
+
+- slug: "namethat"
+  portfolio: "namethat"
+  name: "NameThat"
+  group: "hackathons"
+  line: "Post a picture, let people suggest names, and vote for the best one."
+  status: "archived"
+  year: 2025
+  role: "Full-stack Developer"
+  stack: ["Next.js", "MiniKit", "Prisma", "Tailwind CSS"]
+  repo: "kurtmccarver/name-that"
+  team: true
+  team_repo: true
+
+- slug: "farmchain"
+  portfolio: "farmchain"
+  name: "FarmChain"
+  group: "hackathons"
+  line: "A supply chain and marketplace for Filipino farmers, on ICP."
+  status: "done"
+  year: 2025
+  role: "Developer, finalist team"
+  stack: ["Motoko", "Next.js", "ICP"]
+  repo: "waffensultan/ithink2025-icp-hackathon"
+  team: true
+  team_repo: true
+
+- slug: "planpal"
+  portfolio: "planpal"
+  name: "PlanPal"
+  group: "hackathons"
+  line: "Lets a group see where its shared money goes."
+  status: "prototype"
+  year: 2025
+  role: "Frontend Developer"
+  stack: ["Next.js", "Tailwind CSS", "Supabase"]
+  repo: "kurtmccarver/plan-pal"
+  team: true
+  team_repo: true
+
+- slug: "ctb-ui"
+  portfolio: "capture-the-block-ui"
+  name: "Capture The Block"
+  group: "hackathons"
+  line: "The screens of a blockchain game made for a 2025 conference."
+  status: "done"
+  year: 2025
+  role: "Frontend Developer"
+  stack: ["Next.js", "Tailwind CSS"]
+  repo: "zekuuu/ctb-ui"
+  team: true
+
+- slug: "pollen-panic"
+  portfolio: "pollen-panic"
+  name: "Pollen Panic"
+  group: "coursework"
+  line: "Pac-Man with a butterfly, bees and pollen, in Java."
+  status: "done"
+  year: 2025
+  role: "Team member"
+  stack: ["Java", "Swing"]
+  repo: "zekuuu/Pacman-Java"
+  team: true
+
+- slug: "bubble-sort-dashboard"
+  portfolio: "stock-market-bubble-sort-visualizer"
+  name: "Bubble sort dashboard"
+  group: "coursework"
+  line: "A stock table that shows every comparison and swap."
+  status: "done"
+  year: 2026
+  stack: ["Java", "Swing"]
+  repo: "zekuuu/PromptEngineering-DCIT25"
+
+- slug: "peppas-bot"
+  portfolio: "peppas-shoppe-discord-bot"
+  name: "Peppa’s Shoppe bot"
+  group: "coursework"
+  line: "Tickets, vouches and moderation for one Discord shop."
+  status: "old"
+  year: 2024
+  stack: ["Aoi.js", "Node.js"]
+  repo: "zekuuu/Peppa-Slave"
+
