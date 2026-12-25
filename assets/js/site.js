@@ -38,6 +38,53 @@
   }, { passive: true });
   header.addEventListener('focusin', () => (header.dataset.hidden = false));
 
+  /* Hovering a control fills it with one of the four accents, never the same twice in a row, as on the portfolio. */
+  const accents = [['primary', 'on-primary', 'primary'], ['block-yellow', 'on-block', 'on-block'], ['block-orange', 'on-block', 'on-block'], ['block-green', 'on-block', 'on-block']];
+  let last = -1;
+  addEventListener('pointerover', (e) => {
+    const el = e.target.closest?.('.hover-fill');
+    if (!el || el.contains(e.relatedTarget)) return;
+    const pool = accents.map((_, i) => i).filter((i) => i !== last && !(i === 0 && el.classList.contains('hover-fill-no-primary')));
+    last = pool[Math.floor(Math.random() * pool.length)];
+    ['--hv', '--on-hv', '--hv-border'].forEach((name, i) => el.style.setProperty(name, `var(--${accents[last][i]})`));
+  }, { passive: true });
+
+  /* Back to top. The focus goes to the page, because the button hides again. */
+  const toTop = $('[data-to-top]');
+  const showTop = () => (toTop.hidden = scrollY <= 520);
+  addEventListener('scroll', showTop, { passive: true });
+  showTop();
+  toTop.addEventListener('click', () => {
+    $('#main').focus({ preventScroll: true });
+    scrollTo({ top: 0 });
+  });
+
+  /* Pictures in a guide open larger. */
+  const shots = $$('.prose figure img');
+  if (shots.length) {
+    const box = document.createElement('dialog'), close = document.createElement('button'), pan = document.createElement('div');
+    const big = document.createElement('img'), text = document.createElement('p');
+    box.className = 'viewer'; box.setAttribute('aria-label', 'Picture');
+    close.type = 'button'; close.className = 'btn label hover-fill'; close.dataset.close = ''; close.textContent = 'Close';
+    pan.className = 'viewer-pan'; pan.tabIndex = 0; pan.setAttribute('role', 'group'); pan.setAttribute('aria-label', 'Picture, scroll to see all of it');
+    pan.append(big); box.append(close, pan, text); document.body.append(box);
+    pan.addEventListener('click', (e) => e.target === pan && box.close());
+    shots.forEach((img) => {
+      const b = document.createElement('button'), tip = document.createElement('span');
+      b.type = 'button'; b.className = 'zoom'; b.setAttribute('aria-haspopup', 'dialog');
+      b.setAttribute('aria-label', `Enlarge: ${img.alt}`);
+      tip.className = 'label'; tip.textContent = 'Enlarge';
+      img.replaceWith(b); b.append(img, tip);
+      b.addEventListener('click', () => {
+        big.src = img.src; big.alt = img.alt;
+        big.width = img.getAttribute('width'); big.height = img.getAttribute('height');
+        box.classList.toggle('wide', big.width > big.height);
+        text.textContent = b.closest('figure').querySelector('figcaption')?.textContent || '';
+        box.showModal();
+      });
+    });
+  }
+
   /* Dialogs */
   const menu = $('[data-menu]'), search = $('[data-search]');
   /* The sidebar is in the page once. The menu borrows it and gives it back. */
@@ -86,6 +133,7 @@
         }));
   const mark = (text, words) => {
     const out = document.createDocumentFragment();
+    if (!words.length) { out.append(text); return out; }
     const re = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
     text.split(re).forEach((part, i) => {
       if (i % 2) { const m = document.createElement('mark'); m.textContent = part; out.append(m); }
@@ -93,35 +141,46 @@
     });
     return out;
   };
+  const show = (d, words, part) => {
+    const li = document.createElement('li'), a = document.createElement('a');
+    const name = document.createElement('span'), title = document.createElement('b'), text = document.createElement('span');
+    a.href = base + d.u + (part?.i ? `#${part.i}` : '');
+    name.className = 'label'; name.textContent = part?.i && d.t !== d.p ? `${d.p} / ${d.t}` : part?.i || d.t !== d.p ? d.p : '';
+    title.append(mark(part?.h || d.t, words));
+    const cut = (s, n) => (s.length > n ? `${s.slice(0, s.lastIndexOf(' ', n))} …` : s);
+    const body = part?.x || '', at = words.length ? body.toLowerCase().indexOf(words.find((w) => body.toLowerCase().includes(w))) : -1;
+    text.className = 'snip';
+    const from = at > 50 ? body.lastIndexOf(' ', at - 50) + 1 : 0;
+    text.append(mark(at < 0 ? (part?.i && body ? cut(body, 160) : d.d) : `${from ? '… ' : ''}${cut(body.slice(from), at - from + 110)}`, words));
+    if (name.textContent) a.append(name);
+    a.append(title, text);
+    li.append(a);
+    list.append(li);
+  };
   const run = () => {
     const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     list.replaceChildren();
     if (!window.DOCS_INDEX) return;
-    if (!words.length) return void (note.textContent = 'Type a project, a command or an error.');
+    list.scrollTop = 0;
+    if (!words.length) {
+      note.textContent = 'Type a project, a command or an error, or pick a project.';
+      return window.DOCS_INDEX.filter((d) => d.r).forEach((d) => show(d, words));
+    }
     const hits = window.DOCS_INDEX.map((d) => {
-      const t = d.t.toLowerCase(), p = d.p.toLowerCase(), s = d.d.toLowerCase(), x = d.x.toLowerCase();
+      const t = d.t.toLowerCase(), p = d.p.toLowerCase(), s = d.d.toLowerCase(), x = d.s.map((o) => `${o.h} ${o.x}`).join(' ').toLowerCase();
       let score = 0;
       for (const w of words) {
         const n = (p.startsWith(w) ? 12 : p.includes(w) ? 6 : 0) + (t.includes(w) ? 8 : 0) + (s.includes(w) ? 4 : 0) + Math.min(3, x.split(w).length - 1);
         if (!n) return null;
         score += n;
       }
-      return { d, score };
+      /* Go to the section that holds the words, unless the name of the page already does. */
+      const worth = (o) => words.reduce((sum, w) => sum + (o.h.toLowerCase().includes(w) ? 3 : 0) + (o.x.toLowerCase().includes(w) ? 2 : 0), 0);
+      const part = words.every((w) => t.includes(w) || p.includes(w)) ? undefined : d.s.reduce((a, b) => (worth(b) > worth(a) ? b : a));
+      return { d, score, part };
     }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 12);
     note.textContent = hits.length ? `${hits.length} ${hits.length === 1 ? 'page' : 'pages'}` : 'Nothing found. Try one shorter word.';
-    for (const { d } of hits) {
-      const li = document.createElement('li'), a = document.createElement('a');
-      const name = document.createElement('span'), title = document.createElement('b'), text = document.createElement('span');
-      a.href = base + d.u;
-      name.className = 'label'; name.textContent = d.p;
-      title.append(mark(d.t, words));
-      const at = d.x.toLowerCase().indexOf(words[0]);
-      text.className = 'snip';
-      text.append(mark(at < 0 ? d.d : `${at > 50 ? '… ' : ''}${d.x.slice(Math.max(0, d.x.lastIndexOf(' ', Math.max(0, at - 50)) + 1), at + 110)} …`, words));
-      a.append(name, title, text);
-      li.append(a);
-      list.append(li);
-    }
+    for (const { d, part } of hits) show(d, words, part);
   };
   const openSearch = () => {
     if (menu.open) menu.close();
@@ -148,6 +207,17 @@
     }
   });
 
+  /* Copy buttons */
+  const copies = (b, text) => {
+    const word = b.textContent;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text()); b.textContent = 'Copied'; }
+      catch { b.textContent = 'Select it to copy'; }
+      setTimeout(() => (b.textContent = word), 1600);
+    });
+  };
+  $$('[data-copy]').forEach((b) => { b.hidden = false; copies(b, () => b.dataset.copy); });
+
   /* Code blocks: language and copy button. */
   $$('.prose pre').forEach((pre) => {
     pre.tabIndex = 0;
@@ -158,11 +228,7 @@
     lang.textContent = [...box.classList].find((c) => c.startsWith('language-'))?.slice(9).replace('plaintext', 'text') || 'text';
     b.type = 'button'; b.className = 'copy label hover-fill'; b.textContent = 'Copy';
     b.setAttribute('aria-live', 'polite');
-    b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(pre.innerText.trimEnd()); b.textContent = 'Copied'; }
-      catch { b.textContent = 'Select it to copy'; }
-      setTimeout(() => (b.textContent = 'Copy'), 1600);
-    });
+    copies(b, () => pre.innerText.trimEnd());
     box.prepend(lang, b);
   });
   $$('.prose table').forEach((t) => {
