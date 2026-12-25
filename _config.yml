@@ -1,0 +1,39 @@
+title: Zean Kurt Balboa Docs
+description: Guides for the apps, tools, templates and school projects built by Zean Kurt Balboa.
+url: https://zekuuu.github.io
+baseurl: ""
+lang: en
+repo: zekuuu/zekuuu.github.io
+branch: main
+author:
+  name: Zean Kurt Balboa
+  email: zkg.balboa@gmail.com
+  portfolio: https://zeankurt.vercel.app
+  github: https://github.com/zekuuu
+  linkedin: https://www.linkedin.com/in/zeank/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+collections:
+  docs:
+    output: true
+    permalink: /docs/:path/
+
+defaults:
+  - scope: { path: "", type: docs }
+    values: { layout: doc, order: 10, image: /assets/img/og.png }
+  - scope: { path: "" }
+    values: { image: /assets/img/og.png }
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-include-cache
+
+exclude: [README.md, AGENTS.md, CLAUDE.md, GEMINI.md, DESIGN.md, memory, Gemfile, Gemfile.lock, vendor, tools]
