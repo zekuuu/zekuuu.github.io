@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark')document.documentElement.classList.add('dark')})()</script>
+{% seo %}
+<meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="{{ '/assets/img/icon.png' | relative_url }}" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/assets/img/icon.png' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/unbounded-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<script>window.SITE_BASE={{ site.baseurl | jsonify }};</script>
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" data-site-header>
+  <a class="logo display" href="{{ '/' | relative_url }}">ZK.<span class="logo-docs">Docs</span><span class="sr-only"> by Zean Kurt Balboa, home</span></a>
+  <button type="button" class="btn search-open" data-search-open aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{% include icon.html name='search' %}<span class="search-word">Search the docs</span><kbd aria-hidden="true">/</kbd></button>
+  <div class="header-actions">
+    <nav aria-label="Elsewhere" class="top-nav">
+      <a class="label hover-fill" href="{{ site.author.portfolio }}" target="_blank" rel="noopener noreferrer">Portfolio {% include icon.html name='out' %}</a>
+      <a class="label hover-fill" href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub {% include icon.html name='out' %}</a>
+    </nav>
+    <div class="toggle-wide">{% include theme-toggle.html %}</div>
+    <button type="button" class="btn btn-icon hover-fill menu-open" data-menu-open aria-haspopup="dialog" aria-label="Open menu">{% include icon.html name='menu' %}</button>
+  </div>
+</header>
+
+<dialog class="menu" data-menu aria-label="Menu">
+  <div class="menu-top"><span class="logo display">ZK.<span class="logo-docs">Docs</span></span><button type="button" class="btn btn-icon hover-fill" data-close aria-label="Close menu">{% include icon.html name='x' %}</button></div>
+  <div class="menu-nav" data-nav-slot></div>
+  <div class="menu-foot">{% include theme-toggle.html %}<a class="btn label hover-fill" href="{{ site.author.portfolio }}" target="_blank" rel="noopener noreferrer">Portfolio {% include icon.html name='out' %}</a></div>
+</dialog>
+
+<dialog class="search" data-search aria-label="Search the docs">
+  <div class="search-bar">{% include icon.html name='search' %}<input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" aria-controls="results"><button type="button" class="btn btn-icon hover-fill" data-close aria-label="Close search">{% include icon.html name='x' %}</button></div>
+  <p class="label search-note" role="status" data-search-note></p>
+  <ul id="results" class="results"></ul>
+</dialog>
+
+<div class="doc-frame">
+<div class="doc-side" data-nav-home>{% include nav.html %}</div>
+{{ content }}
+{% include toc.html html=content %}
+</div>
+
+<footer class="site-footer">
+  <p>Found a mistake or got stuck? Write to <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> and say which page you were on.</p>
+  <ul>
+    <li><a href="{{ '/' | relative_url }}">All projects</a></li>
+    <li><a href="{{ site.author.portfolio }}" target="_blank" rel="noopener noreferrer">Portfolio {% include icon.html name='out' %}</a></li>
+    <li><a href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub {% include icon.html name='out' %}</a></li>
+    <li><a href="{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn {% include icon.html name='out' %}</a></li>
+  </ul>
+  <p class="label">© {{ site.time | date: '%Y' }} {{ site.author.name }} · Cavite, Philippines</p>
+</footer>
+</body>
+</html>

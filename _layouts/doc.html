@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- assign p = site.data.projects | where: 'slug', page.project | first -%}
+{%- assign root = '/docs/' | append: page.project | append: '/' -%}
+<main id="main" class="doc-main" tabindex="-1">
+<article>
+    <div class="doc-head">
+      {% include crumbs.html p=p root=root %}
+      <h1 class="display">{{ page.title }}</h1>
+      <p class="lead">{{ page.description }}</p>
+      {%- if page.url == root %}
+      <dl class="facts">
+        <div><dt class="label">Status</dt><dd>{% include badge.html p=p %}</dd></div>
+        {%- if p.team %}
+        <div><dt class="label">My role</dt><dd>{{ p.role }}</dd></div>
+        {%- endif %}
+        <div><dt class="label">Year</dt><dd>{{ p.year }}</dd></div>
+        <div class="facts-wide"><dt class="label">Built with</dt><dd>{{ p.stack | join: ', ' }}</dd></div>
+      </dl>
+      {%- if p.repo or p.download or p.live %}
+      <p class="actions">
+        {%- if p.download %}<a class="btn btn-primary hover-fill" href="{{ p.download }}">{{ p.download_label }}</a>{% endif -%}
+        {%- if p.live %}<a class="btn hover-fill" href="{{ p.live }}" target="_blank" rel="noopener noreferrer">Live site {% include icon.html name='out' %}</a>{% endif -%}
+        {%- if p.repo %}<a class="btn hover-fill" href="https://github.com/{{ p.repo }}" target="_blank" rel="noopener noreferrer">{% if p.team_repo %}Team code{% else %}Code{% endif %} on GitHub {% include icon.html name='out' %}</a>{% endif -%}
+      </p>
+      {%- endif %}
+      {%- endif %}
+    </div>
+    {% include toc.html html=content inline=true %}
+    <div class="prose">
+{{ content }}
+    </div>
+</article>
+    <p class="label doc-end"><a href="https://github.com/{{ site.repo }}/edit/{{ site.branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer">Edit this page {% include icon.html name='out' %}</a></p>
+    {% include pager.html %}
+</main>
