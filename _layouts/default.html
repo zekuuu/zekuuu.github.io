@@ -15,15 +15,15 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+<div class="frame">
 <header class="site-header" data-site-header>
   <a class="logo display" href="{{ '/' | relative_url }}">ZK.<span class="logo-docs">Docs</span><span class="sr-only"> by Zean Kurt Balboa, home</span></a>
   <button type="button" class="btn search-open" data-search-open aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{% include icon.html name='search' %}<span class="search-word">Search the docs</span><kbd aria-hidden="true">/</kbd></button>
   <div class="header-actions">
-    <nav aria-label="Elsewhere" class="top-nav">
-      <a class="label hover-fill" href="{{ site.author.portfolio }}" target="_blank" rel="noopener noreferrer">Portfolio {% include icon.html name='out' %}</a>
-      <a class="label hover-fill" href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub {% include icon.html name='out' %}</a>
-    </nav>
+    <a class="label hover-fill top-link" href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub {% include icon.html name='out' %}</a>
     <div class="toggle-wide">{% include theme-toggle.html %}</div>
+    <a class="btn hover-fill top-portfolio" href="{{ site.author.portfolio }}" target="_blank" rel="noopener noreferrer">Portfolio {% include icon.html name='out' %}</a>
     <button type="button" class="btn btn-icon hover-fill menu-open" data-menu-open aria-haspopup="dialog" aria-label="Open menu">{% include icon.html name='menu' %}</button>
   </div>
 </header>
@@ -46,15 +46,8 @@
 {% include toc.html html=content %}
 </div>
 
-<footer class="site-footer">
-  <p>Found a mistake or got stuck? Write to <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> and say which page you were on.</p>
-  <ul>
-    <li><a href="{{ '/' | relative_url }}">All projects</a></li>
-    <li><a href="{{ site.author.portfolio }}" target="_blank" rel="noopener noreferrer">Portfolio {% include icon.html name='out' %}</a></li>
-    <li><a href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub {% include icon.html name='out' %}</a></li>
-    <li><a href="{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn {% include icon.html name='out' %}</a></li>
-  </ul>
-  <p class="label">© {{ site.time | date: '%Y' }} {{ site.author.name }} · Cavite, Philippines</p>
-</footer>
+{% include footer.html %}
+</div>
+<button type="button" class="btn btn-icon hover-fill to-top" data-to-top aria-label="Back to top" hidden>{% include icon.html name='up' %}</button>
 </body>
 </html>
