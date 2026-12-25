@@ -1,0 +1,13 @@
+{%- comment -%}
+List items for the headings in a piece of HTML.
+html: the HTML. levels: which heading levels, as in "23". base: the page address, empty for this page.
+{%- endcomment -%}
+{%- assign h_parts = include.html | split: '<h' -%}
+{%- for h_part in h_parts offset: 1 -%}
+{%- assign h_level = h_part | slice: 0 -%}
+{%- assign h_tag = h_part | split: '>' | first -%}
+{%- if include.levels contains h_level and h_tag contains ' id="' -%}
+{%- assign h_id = h_tag | split: ' id="' | last | split: '"' | first -%}
+<li class="level-{{ h_level }}"><a href="{{ include.base }}#{{ h_id }}">{{ h_part | split: '</h' | first | prepend: '<h' | strip_html | strip }}</a></li>
+{%- endif -%}
+{%- endfor -%}

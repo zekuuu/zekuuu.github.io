@@ -1,0 +1,5 @@
+{%- comment -%} The sections of a project that has one page. Cached: call it with include_cached. {%- endcomment -%}
+{%- assign s_doc = site.docs | where: 'project', include.slug | first -%}
+{%- assign s_html = s_doc.content | markdownify -%}
+{%- assign s_base = s_doc.url | relative_url -%}
+{%- include headings.html html=s_html levels='2' base=s_base -%}

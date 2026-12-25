@@ -1,0 +1,10 @@
+{%- comment -%} "On this page" for h2 and h3. html: the page. inline: true for the folded version on small screens. {%- endcomment -%}
+{%- capture toc_items -%}{%- include headings.html html=include.html levels='23' base='' -%}{%- endcapture -%}
+{%- assign toc_size = toc_items | split: '<li' | size -%}
+{%- if toc_size > 2 -%}
+{%- if include.inline -%}
+<details class="toc-inline"><summary>On this page{% include icon.html name='chevron' %}</summary><ul>{{ toc_items }}</ul></details>
+{%- else -%}
+<nav class="doc-toc" aria-labelledby="toc-title" data-toc><p class="label" id="toc-title">On this page</p><ul>{{ toc_items }}</ul><a class="toc-top" href="#main">Back to top</a></nav>
+{%- endif -%}
+{%- endif -%}
