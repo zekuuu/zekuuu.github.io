@@ -4,30 +4,32 @@ Read this before you change a layout, a style or a script. It describes how the 
 
 The site is a standard documentation layout: a sidebar tree on the left, one page in the middle, the headings of that page on the right. What makes it this site is that it says which projects you can really use and which parts of the others do not work. Status and warnings are therefore content, not decoration.
 
-Unbounded headings, sharp edges, warm paper and flat colors come from the [portfolio](https://github.com/zekuuu/zeankurt-portfolio/blob/main/DESIGN.md).
+The page frame, header buttons, footer, back to top button, scroll progress bar, hover colors, tags, 404 page, Unbounded headings, sharp edges, warm paper and flat colors come from the [portfolio](https://github.com/zekuuu/zeankurt-portfolio/blob/main/DESIGN.md).
 
 ## The frame
 
-Every page uses the same frame, the home page and the 404 page included. Never make a page without it.
+Every page uses the same frame, the home page and the 404 page included. Never make a page without it. If a shared part changes on the portfolio, change it here too.
 
 ```text
 +--------------------------------------------------------------+
-| Logo      [ Search the docs      / ]    Portfolio GitHub  Theme |  header, sticky, 4rem
+| Logo   [ Search the docs   / ]   GitHub  [Theme] [Portfolio] |  header, sticky, 4rem
 +--------------+--------------------------------+--------------+
 | All projects | Docs / Group / Project / Page  | On this page |
 | Group      v | Title                          |  Heading     |
-|  Project   > | Lead                           |    Subheading|
-|  Project   v | [status, role, year, stack]    |  Heading     |
-|  | Page      | Text                           | Back to top  |
-|  | Page      | Edit this page                 |              |
+| +> Project > | Lead                           |  +> Subhead  |
+| +> Project v | [status, role, year, stack]    |  Heading     |
+| |  +> Page   | Text                           |              |
+| |  +> Page   |                                |              |
 | Group      > | Previous              Next     |              |
 +--------------+--------------------------------+--------------+
-| Contact, links, copyright                                    |
+| ZK. contact, socials         | Docs links, portfolio links   |
++--------------------------------------------------------------+
+| Copyright                      Source  [Theme]  [Back to top]|
 +--------------------------------------------------------------+
      18rem            text up to 48rem               15rem
 ```
 
-The frame stops growing at 92rem and stays centered. The header and footer line up with it through `--edge`.
+The frame stops growing at 90rem, stays centered, and has a line on both sides from 640px. The header and footer are inside it.
 
 | Width | Sidebar | On this page | Header |
 |---|---|---|---|
@@ -47,8 +49,8 @@ The tree has three levels. It is built from `_data/groups.yml`, `_data/projects.
 
 - **This page** has a solid ink fill and `aria-current="page"`. There is only one.
 - **The project you are in** is bold.
-- **The section being read** has an ink line on its left and `aria-current="location"`.
-- A thin line on the left connects the children of a project. It shows depth and is not decoration.
+- **The section being read** is bold with an ink arrow, and has `aria-current="location"`.
+- **Every nested item hangs from its parent on a connected arrow**, like a file tree: `├─>` for each item and `└─>` for the last. It is drawn in CSS, so it never breaks between rows and screen readers do not read it. Do not type the characters. `###` under "On this page" uses the same arrow.
 - The sidebar scrolls by itself. It keeps its position between pages and brings the current link into view.
 - Its HTML is in the page once. On small screens `site.js` moves it into the menu and puts it back. Do not add a second copy.
 - Do not go deeper than three levels. Split the page or the project instead.
@@ -62,8 +64,9 @@ The tree has three levels. It is built from `_data/groups.yml`, `_data/projects.
 4. **Facts and buttons**: status, year, stack, download and code. The role appears only on team projects. Only on the first page of a project.
 5. **On this page**: folded, under 1280px only.
 6. **Text**: starts at `##`. Never use `#` in a page.
-7. **Edit this page**: opens the file on GitHub.
-8. **Previous and next**: follows the order of the sidebar and crosses from one project to the next.
+7. **Previous and next**: follows the order of the sidebar and crosses from one project to the next.
+
+There is no "Edit this page" link: only the owner can edit, so it is no use to a reader.
 
 "On this page" lists `##` and `###`. It appears when a page has two or more.
 
@@ -89,13 +92,13 @@ They are at the top of `assets/css/site.css`. Use the variable, never the value.
 | `--block-green` | `#2fd27f` | `#45d38b` | Ready to use |
 | `--block-orange` | `#ff5a3d` | `#ff7657` | Warnings, page not found |
 | `--on-block` | `#0a0a0a` | `#0a0a0a` | Text on yellow, green or orange, in both themes |
-| `--frame`, `--side-width`, `--toc-width`, `--text-width` | | | 92rem, 18rem, 15rem, 48rem |
+| `--frame`, `--side-width`, `--toc-width`, `--text-width` | | | 90rem, 18rem, 15rem, 48rem |
 
 **Type.** Unbounded 700 (`.display`) is for the logo, `h1`, `h2` and tile titles. Geist is for everything you read. Geist Mono 12px (`.label`) is for data: dates, status, breadcrumbs, table heads and code labels. Sentence case everywhere.
 
 **Shape.** Everything is square. Only `.tile` and callouts are rounded (6px, 8px from 640px).
 
-**Color has a meaning.** Green is ready, yellow is a note or in progress, orange is a warning or an error, blue is a link or the main button. Hovering a button fills it with ink. Never use an accent only to add color.
+**Color has a meaning.** Green is ready, yellow is a note or in progress, orange is a warning or an error, blue is a link or the main button. There are two exceptions, both from the portfolio and both asked for by the owner: hovering a `.hover-fill` control fills it with a random accent, never the same twice in a row, and the scroll progress bar goes from blue to green, yellow and orange. Use an accent for decoration nowhere else.
 
 **Lines.** A black line separates parts of the frame, or opens and closes a table. A heading has space above it, not a line.
 
@@ -113,7 +116,11 @@ They are at the top of `assets/css/site.css`. Use the variable, never the value.
 | Icons | `_includes/icon.html` | One set, 1.75 stroke. Add a case there. No emoji. |
 | Project rows | `.rows` in `index.html` | Every group on the home page uses them |
 | Search button on the home page | `.home-search` | Under 1024px only. From there the header search is wide enough. |
-| Tiles | `.tile` with `outline`, `yellow` or `orange` | Outline for previous and next, yellow on the home page, orange on the 404 page. Nowhere else. |
+| Tiles | `.tile` with `yellow` or `orange` | Yellow on the home page, orange and plain on the 404 page. Nowhere else. |
+| Tags | `.tag` | The stack of a project |
+| Footer | `_includes/footer.html`, `social.html` | Same layout as the portfolio. Links to the portfolio have the arrow and open a new tab. The email link fills in the subject with the page. |
+| Back to top | `.to-top` | A fixed square, bottom right, after 520px of scrolling. It never covers a footer control, and moves the focus to the page. |
+| Picture viewer | `.viewer`, made by `site.js` | Every `<figure>` picture opens larger, always dark. Esc, Close or a click outside closes it. |
 | Code block | Fenced code with a language | Shows the language and a Copy button. Always name the language. |
 | Table | Markdown table | Scrolls sideways by itself on small screens |
 | Figure | `<figure>` with `<img>` and `<figcaption>` | Needs `width`, `height`, `alt` and, below the first screen, `loading="lazy"` |
@@ -137,7 +144,7 @@ Keep all of these when you change something, even if the task does not mention t
 
 **Finding things**
 - `/` and `Ctrl+K` or `Cmd+K` open the search. Arrow keys move through the results, Enter opens one, Esc closes.
-- Search covers the full text of every page. No result and failed loading each have their own message.
+- Search covers the full text of every page and opens the section that holds the words. Before you type, it lists every project. No result and failed loading each have their own message.
 - Every `##` and `###` has an address and a `#` link to copy.
 - A page opened with a `#section` address is not hidden behind the header.
 - An open dialog stops the page behind it from scrolling. The rule is on `html`: on `body` it would unstick the header and the sidebar.
@@ -157,7 +164,7 @@ Keep all of these when you change something, even if the task does not mention t
 - `prefers-reduced-motion` turns motion off.
 
 **Without JavaScript**
-- Text, breadcrumb, headings list, previous and next, and the desktop sidebar all work. Only search, copy, theme and the small-screen menu need it.
+- Text, breadcrumb, headings list, previous and next, and the desktop sidebar all work. Only search, copy, theme, back to top, the picture viewer and the small-screen menu need it.
 
 **Search engines and sharing**
 - Each page has its own title, description, canonical address and preview image. The sitemap is automatic.
@@ -171,7 +178,7 @@ Keep all of these when you change something, even if the task does not mention t
 
 ## Motion
 
-Motion explains a change: the menu slides in (200ms), arrows turn (150ms), the header slides away (200ms), and the theme grows from its button (450ms). Do not add a scroll progress bar, entrance animations, loops or parallax.
+Motion explains a change: the menu slides in (200ms), arrows turn (150ms), the header slides away (200ms), the theme grows from its button (450ms), and the progress bar shows how far down you are. Do not add entrance animations, loops or parallax.
 
 ## Do not
 
