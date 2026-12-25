@@ -12,6 +12,6 @@
 {%- endfor -%}
 {%- endfor -%}
 <nav class="pager" aria-label="Previous and next page">
-{%- if pg_prev %}<a class="tile tile-outline pager-prev" rel="prev" href="{{ pg_prev.url | relative_url }}"><span class="label">← Previous</span><b>{{ pg_prev.title }}</b></a>{% endif -%}
-{%- if pg_next %}<a class="tile tile-outline pager-next" rel="next" href="{{ pg_next.url | relative_url }}"><span class="label">Next →</span><b>{{ pg_next.title }}</b></a>{% endif -%}
+{%- if pg_prev %}<a class="pager-prev" rel="prev" href="{{ pg_prev.url | relative_url }}"><span class="label">{% include icon.html name='left' %} Previous</span><span class="display">{{ pg_prev.title }}</span></a>{% endif -%}
+{%- if pg_next %}<a class="pager-next" rel="next" href="{{ pg_next.url | relative_url }}"><span class="label">Next {% include icon.html name='right' %}</span><span class="display">{{ pg_next.title }}</span></a>{% endif -%}
 </nav>
