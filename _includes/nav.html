@@ -1,0 +1,35 @@
+{%- comment -%}
+The sidebar tree: group, project, then its pages. A project with one page lists the sections of that page.
+It is in the HTML once. On small screens site.js moves it into the menu.
+{%- endcomment -%}
+<nav class="side-nav" aria-label="All docs" data-nav>
+<a class="nav-link nav-home" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>All projects</a>
+{%- for nav_g in site.data.groups -%}
+{%- assign nav_items = site.data.projects | where: 'group', nav_g.id -%}
+{%- if nav_items.size > 0 %}
+<details class="nav-group" data-group="{{ nav_g.id }}" open>
+<summary>{{ nav_g.name }}{% include icon.html name='chevron' %}</summary>
+<ul>
+{%- for nav_p in nav_items -%}
+{%- assign nav_root = '/docs/' | append: nav_p.slug | append: '/' -%}
+{%- assign nav_docs = site.docs | where: 'project', nav_p.slug | sort: 'order' -%}
+{%- capture nav_kids -%}
+{%- if nav_docs.size > 1 -%}
+{%- for nav_d in nav_docs -%}{%- unless nav_d.url == nav_root -%}<li><a class="nav-link" href="{{ nav_d.url | relative_url }}"{% if nav_d.url == page.url %} aria-current="page"{% endif %}>{{ nav_d.nav | default: nav_d.title }}</a></li>{%- endunless -%}{%- endfor -%}
+{%- else -%}
+{%- include_cached nav-sections.html slug=nav_p.slug -%}
+{%- endif -%}
+{%- endcapture %}
+<li>
+<div class="nav-row"><a class="nav-link{% if page.project == nav_p.slug %} within{% endif %}" href="{{ nav_root | relative_url }}"{% if page.url == nav_root %} aria-current="page"{% endif %}>{{ nav_p.name }}</a>
+{%- if nav_kids != '' -%}<button type="button" class="nav-toggle" aria-expanded="{% if page.project == nav_p.slug %}true{% else %}false{% endif %}" aria-controls="nav-{{ nav_p.slug }}" aria-label="{{ nav_p.name }}: {% if nav_docs.size > 1 %}pages{% else %}sections{% endif %}">{% include icon.html name='chevron' %}</button>{%- endif -%}
+</div>
+{%- if nav_kids != '' -%}<ul id="nav-{{ nav_p.slug }}"{% unless page.project == nav_p.slug %} hidden{% endunless %}>{{ nav_kids }}</ul>{%- endif -%}
+</li>
+{%- endfor %}
+</ul>
+</details>
+{%- endif -%}
+{%- endfor %}
+</nav>
+<script>(function(){var n=document.querySelector('[data-nav]');try{JSON.parse(localStorage.getItem('nav-closed')||'[]').forEach(function(id){var d=n.querySelector('[data-group="'+id+'"]');if(d&&!d.querySelector('[aria-current],.within'))d.open=false});n.scrollTop=+sessionStorage.getItem('nav-y')||0}catch(e){}var c=n.querySelector('[aria-current]');if(!c)return;var a=c.getBoundingClientRect(),b=n.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)n.scrollTop+=a.top-b.top-b.height/3})()</script>
