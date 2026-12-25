@@ -1,0 +1,42 @@
+{%- comment -%} Same layout as the footer of the portfolio: name and contact, two lists of links, then the bottom line. {%- endcomment -%}
+{%- assign out = site.author.portfolio -%}
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a class="foot-logo display" href="{{ '/' | relative_url }}">ZK.<span class="sr-only"> Docs, home</span></a>
+      <p class="foot-text">Found a mistake or got stuck? Write to me and say which page you were on.</p>
+      <p class="foot-mail"><a href="mailto:{{ site.author.email }}?subject={{ page.title | prepend: 'Docs: ' | cgi_escape | replace: '+', '%20' }}">{{ site.author.email }}</a><button type="button" class="btn label hover-fill" data-copy="{{ site.author.email }}" aria-live="polite" hidden>Copy email</button></p>
+      <ul class="foot-social">
+        {%- assign socials = 'GitHub,LinkedIn,Facebook,Instagram' | split: ',' -%}
+        {%- for s in socials -%}{%- assign key = s | downcase %}
+        <li><a class="btn btn-icon hover-fill" href="{{ site.author[key] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ s }} (opens in a new tab)">{% include social.html name=key %}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <nav aria-label="Footer">
+      <h2 class="label">Docs</h2>
+      <ul>
+        <li><a href="{{ '/#use-today' | relative_url }}">What you can use today</a></li>
+        {%- for g in site.data.groups -%}
+        {%- assign items = site.data.projects | where: 'group', g.id -%}
+        {%- if items.size > 0 %}
+        <li><a href="{{ '/#' | append: g.id | relative_url }}">{{ g.name }}</a></li>
+        {%- endif -%}
+        {%- endfor %}
+      </ul>
+      <h2 class="label">Portfolio</h2>
+      <ul>
+        <li><a href="{{ out }}/#about" target="_blank" rel="noopener noreferrer">About {% include icon.html name='out' %}</a></li>
+        <li><a href="{{ out }}/projects" target="_blank" rel="noopener noreferrer">All projects {% include icon.html name='out' %}</a></li>
+        <li><a href="{{ out }}/events" target="_blank" rel="noopener noreferrer">Events {% include icon.html name='out' %}</a></li>
+        <li><a href="{{ out }}/uses" target="_blank" rel="noopener noreferrer">Uses {% include icon.html name='out' %}</a></li>
+        <li><a href="{{ out }}/how-i-work" target="_blank" rel="noopener noreferrer">How I work {% include icon.html name='out' %}</a></li>
+        <li><a href="{{ out }}/#contact" target="_blank" rel="noopener noreferrer">Work with me {% include icon.html name='out' %}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="foot-end">
+    <p class="label">© {{ site.time | date: '%Y' }} {{ site.author.name }} · Cavite, Philippines</p>
+    <div><a class="label" href="https://github.com/{{ site.repo }}" target="_blank" rel="noopener noreferrer">Source of this site {% include icon.html name='out' %}</a>{% include theme-toggle.html %}</div>
+  </div>
+</footer>
