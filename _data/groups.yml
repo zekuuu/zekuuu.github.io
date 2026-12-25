@@ -1,0 +1,20 @@
+- id: products
+  name: Products
+  title: Products
+  intro: Apps made for people who work with spreadsheets.
+- id: tools
+  name: Tools and templates
+  title: Tools and templates
+  intro: Code you can copy, run or start a new project from.
+- id: systems
+  name: School and client systems
+  title: School and client systems
+  intro: Systems with real users in mind, most of them built with a team.
+- id: hackathons
+  name: Hackathon projects
+  title: Hackathon projects
+  intro: Built fast with a team. The guides say which parts are real and which are a demo.
+- id: coursework
+  name: Games and coursework
+  title: Games and coursework
+  intro: Smaller things from my Computer Science classes and from learning to build.
