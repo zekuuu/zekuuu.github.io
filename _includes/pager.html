@@ -1,0 +1,17 @@
+{%- comment -%} Previous and next page, in the order of the sidebar, across projects. {%- endcomment -%}
+{%- assign pg_prev = nil -%}{%- assign pg_next = nil -%}{%- assign pg_hit = false -%}
+{%- for pg_g in site.data.groups -%}
+{%- assign pg_items = site.data.projects | where: 'group', pg_g.id -%}
+{%- for pg_p in pg_items -%}
+{%- assign pg_docs = site.docs | where: 'project', pg_p.slug | sort: 'order' -%}
+{%- for pg_d in pg_docs -%}
+{%- if pg_hit and pg_next == nil -%}{%- assign pg_next = pg_d -%}{%- endif -%}
+{%- if pg_d.url == page.url -%}{%- assign pg_hit = true -%}{%- endif -%}
+{%- unless pg_hit -%}{%- assign pg_prev = pg_d -%}{%- endunless -%}
+{%- endfor -%}
+{%- endfor -%}
+{%- endfor -%}
+<nav class="pager" aria-label="Previous and next page">
+{%- if pg_prev %}<a class="tile tile-outline pager-prev" rel="prev" href="{{ pg_prev.url | relative_url }}"><span class="label">← Previous</span><b>{{ pg_prev.title }}</b></a>{% endif -%}
+{%- if pg_next %}<a class="tile tile-outline pager-next" rel="next" href="{{ pg_next.url | relative_url }}"><span class="label">Next →</span><b>{{ pg_next.title }}</b></a>{% endif -%}
+</nav>
