@@ -5,9 +5,12 @@ permalink: /404.html
 sitemap: false
 ---
 <main id="main" class="doc-main lost" tabindex="-1">
-  <div class="tile tile-orange">
-    <h1 class="display">This page is not here</h1>
-    <p>The address may be old, or a letter is missing.</p>
-    <p class="actions"><a class="btn btn-ink" href="{{ '/' | relative_url }}">See all projects</a><button type="button" class="btn btn-ink" data-search-open>Search the docs</button></p>
+  <div class="tile tile-orange lost-code"><p class="display">404</p></div>
+  <div class="tile lost-text">
+    <div>
+      <h1 class="display">This page is not here</h1>
+      <p class="lead">The address may be old, or a letter is missing. Search for it, or pick a project.</p>
+    </div>
+    <p class="actions"><button type="button" class="btn btn-primary hover-fill hover-fill-no-primary" data-search-open>Search the docs</button><a class="btn hover-fill" href="{{ '/' | relative_url }}">All projects</a></p>
   </div>
 </main>
