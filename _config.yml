@@ -4,13 +4,14 @@ url: https://zekuuu.github.io
 baseurl: ""
 lang: en
 repo: zekuuu/zekuuu.github.io
-branch: main
 author:
   name: Zean Kurt Balboa
   email: zkg.balboa@gmail.com
   portfolio: https://zeankurt.vercel.app
   github: https://github.com/zekuuu
   linkedin: https://www.linkedin.com/in/zeank/
+  facebook: https://www.facebook.com/zeankurt.balboa
+  instagram: https://www.instagram.com/sc.kurty.z/
 
 markdown: kramdown
 kramdown:
