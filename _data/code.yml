@@ -4,6 +4,7 @@ open:
 view:
   name: Open to read only
   note: You can read this code, but it has no open source license. Ask before you use, copy or run it.
+  installer_note: You may install and use the official app. You can also read its code, but all rights are reserved, so ask before you copy or change it.
 private:
   name: Private
   note: The code is private, so this page only says what the project does.
