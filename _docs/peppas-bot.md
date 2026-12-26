@@ -9,16 +9,12 @@ description: "A Discord bot made for one server, Peppa's Shoppe. It helped with 
 
 ## What it did
 
-| Part | Where in `commands/` |
-|---|---|
-| Ticket helper, with settings to turn it on and off | `setup/ticketHelper` |
-| Vouches from buyers | `setup/vouchSystem` |
-| Server logs | `setup/serverLogs` |
-| Ready-made shop messages, such as prices, rules and payment | `setup/singleCommands` |
-| Deleting many messages and changing the prefix | `admin` |
+- Helped with tickets, with settings to turn that on and off
+- Kept vouches from buyers
+- Kept server logs
+- Sent ready-made shop messages, such as prices, rules and payment
+- Deleted many messages at once and changed the prefix
 
-## Read the code
+## About the project
 
-It uses Aoi.js 6. The bot starts in `index.js`, and `handler/` has the events, statuses and variables. It reads its token from `src/.env`, as `TOKEN`.
-
-If you copy anything from it, remove the owner commands in `commands/owner` first. They can run code on the computer that hosts the bot.
+I made it with Aoi.js 6 in 2024, and it stays up for reference.
