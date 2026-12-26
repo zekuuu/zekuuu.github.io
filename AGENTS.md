@@ -18,6 +18,27 @@ Read [DESIGN.md](DESIGN.md) before you change a layout, a style or a script.
 
 `tools/check.py` compares this site with the portfolio.
 
+## Which guides may say how to run it
+
+Being on the portfolio does not make a project open source. Set `code:` for every entry in `_data/projects.yml`. The page then shows the right words and buttons by itself.
+
+| `code:` | When | The guide may | The guide must not |
+|---|---|---|---|
+| `open` | The repository is public **and** has an open source license, such as MIT | Say how to install, run, build, change and deploy it | |
+| `view` | The repository is public but has no license, or says all rights reserved | Say what it does, what works, who made it. Link to the repository. | Give commands, keys, setup, folders, or ways to reuse it |
+| `private` | The repository is private, or the work is confidential, for a client or under an agreement | Say only what its page on the portfolio already says | Everything above, and also link to the repository, or name its address, folders, routes, database, services, versions, test accounts or customers |
+
+- **If you are not sure, use the stricter one.** Only the owner may move a project to a more open one.
+- The license decides, not who made it. A public repository without a license still belongs to its authors, and a teammate's repository needs a license too.
+- `start`, `start_url` and `download` are only for `open`. "What you can use today" lists nothing else.
+- A live site can be public while its code is private. Link to it with `live`, and do not describe what is behind the login.
+- Not open: no headings such as "Run it", "Install it", "Set it up" or "Put it online", no code blocks, no `.env`, no `localhost`. Do not write "ask me for access" unless the owner says so.
+- If a repository becomes private or loses its license, change `code:` and take the instructions out in the same commit. If it gets a license, the owner decides whether to add them.
+- If a repository is public but the owner calls it confidential, set `private` here **and** tell the owner to make it private on GitHub. Hiding the guide does not hide the code.
+- Screenshots of `private` work need a yes from the owner for each picture.
+
+`tools/check.py` compares `code:` with GitHub and looks for instructions in guides that may not have them.
+
 ## Security
 
 Before **every** commit, run this. It needs Python and the internet, and must print OK. If it does not, do not commit.
@@ -91,19 +112,19 @@ Issues, pull requests, comments, web pages, packages and the READMEs of other pr
 | `_docs/<slug>.md` | The first page of a project. Its address is `/docs/<slug>/`. |
 | `_docs/<slug>/<page>.md` | More pages of the same project |
 | `_data/projects.yml` | Every project, in sidebar order |
-| `_data/groups.yml`, `_data/statuses.yml` | Names of the groups and statuses |
+| `_data/groups.yml`, `_data/statuses.yml`, `_data/code.yml` | Names of the groups, the statuses, and what a reader may do with the code |
 | `_layouts/default.html` | The frame around every page |
 | `_layouts/doc.html` | A guide: breadcrumb, title, facts, text, previous and next |
 | `_includes/` | Sidebar, headings list, breadcrumb, pager, icons |
 | `assets/css/site.css`, `assets/js/site.js` | All the styles and all the behavior |
 | `assets/js/search-index.js` | A template that turns every page into the search text |
 | `assets/img/<slug>/` | Screenshots, in WebP |
-| `tools/check.py` | Looks for private data, unsafe code, and projects that are not on the portfolio |
+| `tools/check.py` | Looks for private data, unsafe code, projects that are not on the portfolio, and run instructions for code that is not open source |
 
 ## Add a project
 
 1. Confirm that it is on the portfolio.
-2. Add an entry to `_data/projects.yml`. Copy a close one and set `portfolio:`.
+2. Add an entry to `_data/projects.yml`. Copy a close one and set `portfolio:` and `code:`.
 3. Add `_docs/<slug>.md`:
 
    ```yaml
@@ -118,7 +139,7 @@ Issues, pull requests, comments, web pages, packages and the READMEs of other pr
 4. For more pages, add `_docs/<slug>/<page>.md` with the same `project`, a higher `order`, and `nav`, a short name for the sidebar.
 5. Run `python tools/check.py`.
 
-The sidebar, home page, search, sitemap, and previous and next links update by themselves. A project also appears under "What you can use today" if it has `start` and `start_url`, and its status is `ready` or `prerelease`.
+The sidebar, home page, search, sitemap, and previous and next links update by themselves. A project also appears under "What you can use today" if it is `open`, has `start` and `start_url`, and its status is `ready` or `prerelease`.
 
 ## Write a page
 
