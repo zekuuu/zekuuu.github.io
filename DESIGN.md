@@ -207,7 +207,7 @@ Everything that reacts moves a little, and nothing moves by itself. The rules ar
 
 ## Before you finish
 
-Check a long page (`/docs/nextjs-laravel-template/`), a page with several levels (`/docs/zen-bot/commands/`), the home page and the 404 page. Use 375, 768, 1024, 1280 and 1920px, in both themes.
+Check a long page (`/docs/nextjs-laravel-template/`), a page with several levels (`/docs/clario/install/`), the home page and the 404 page. Use 375, 768, 1024, 1280 and 1920px, in both themes.
 
 - [ ] Nothing scrolls sideways except tables and code
 - [ ] One link is marked as this page, and it is in view
