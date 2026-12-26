@@ -31,6 +31,8 @@ defaults:
     values: { layout: doc, order: 10, image: /assets/img/og.png }
   - scope: { path: "" }
     values: { image: /assets/img/og.png }
+  - scope: { path: "google4e2d83bf3c985ba1.html" } # Google Search Console check, keep this file
+    values: { sitemap: false }
 
 plugins:
   - jekyll-seo-tag
