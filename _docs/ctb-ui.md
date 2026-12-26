@@ -2,19 +2,17 @@
 project: ctb-ui
 title: "Capture The Block"
 order: 0
-description: "Capture The Block is a team game made for the Blockchain Campus Conference 2025. These are its screens: the lobby, the teams, the game and the winners."
+description: "Capture The Block is a blockchain game played in teams. This project is its interface, in a cyberpunk style."
 ---
 
-## The screens
+## What the screens do
 
-- Join the lobby
-- Join a team
-- The game
-- Winners of a round
-- Winners of the finals
+- Let players create a team or join one
+- Show the state of the game while it is played
+- Move from one step to the next with smooth animation
 
-This is only the interface. The game server is not part of it.
+They fit both phones and computers.
 
 ## Who made it
 
-The screens were made by [zekuuu](https://github.com/zekuuu) and [Tristan-T-Dev](https://github.com/Tristan-T-Dev) for the conference. All rights are reserved.
+The GitHub users zekuuu and Tristan-T-Dev made the screens.
