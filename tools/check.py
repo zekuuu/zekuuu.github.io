@@ -6,7 +6,8 @@ This repository is public. It fails when a file that git would publish
 - is a picture with hidden data, such as where it was taken
 - loads code from another site, or writes unescaped HTML
 or when a project here is not listed on the portfolio, or a guide says how to
-run code that is not open source.
+run code that is not open source. A "view" project may explain its official
+installer, but never its source code.
 
 It finds common mistakes, not all of them. Read the diff too.
 """
@@ -60,7 +61,30 @@ def scan(name, data):
 
 
 LICENSE = re.compile(r"\b(MIT License|Apache License|GNU (Lesser |Affero )?General Public|BSD [23]-Clause|Redistribution and use in source|ISC License|Mozilla Public License|free and unencumbered|CC0)", re.I)
-RUN = re.compile(r"(?im)^#+ .*\b(run|install|installing|set (it )?up|setup|deploy|put it online|get the code|build (it|from))\b|^\s*(```|~~~)|\bgit clone\b|\b(npm|pnpm|yarn|npx|pip|composer|docker|artisan) \w+|\.env\b|\blocalhost\b")
+# Working with source code. Never allowed in a guide that is not open.
+SOURCE = re.compile(r"(?im)^#+ .*\b(run|set (it )?up|setup|deploy|put it online|get the code|build (it|from))\b|\bfrom source\b|\bgit clone\b|\bclone (the|this|its) (code|repo|repository|project)\b|\b(npm|pnpm|yarn|npx|pip|composer|docker|artisan) \w+|\b(python|py) -m\b|\bcargo (run|build|test|install)\b|\bjavac\b|\.env\b|\blocalhost\b|\b127\.0\.0\.1\b")
+# Allowed only for open source, or for a "view" project with an official installer.
+INSTALL = re.compile(r"(?im)^#+ .*\b(install|installing)\b")
+BLOCK = re.compile(r"(?m)^\s*(```|~~~)")
+FENCE = re.compile(r"(?ms)^```(\w*)\n(.*?)^```[ \t]*$")
+OWN_FOLDER = re.compile(r"(%\w+%|~)[\\/][^&|;<>`]*")
+INSTALLER = re.compile(r'(?im)^  download: "https://github\.com/([\w.-]+/[\w.-]+)/releases/download/[\w.-]+/([\w.-]+\.(?:exe|msi|msix|dmg|pkg|appimage|deb|rpm|apk))"$')
+
+
+def installer(code, entry):
+    """The file name of a "view" project's official installer, from the releases of its own repository."""
+    file, repo = INSTALLER.search(entry), re.search(r'(?m)^  repo: "([^"]+)"', entry)
+    return file[2] if code == "view" and file and repo and file[1].lower() == repo[1].lower() else None
+
+
+def without_app_blocks(text, app):
+    """The guide without the code blocks an installer guide may have: every line names the installer, or a folder of the reader."""
+    def keep(block):
+        lines = [line.strip() for line in block[2].splitlines() if line.strip()]
+        fine = all(OWN_FOLDER.fullmatch(line) for line in lines) if block[1] == "text" else all(app in line and not re.search(r"[&|;]", line) for line in lines)
+        # Commands stay in the text, so SOURCE still reads them. Only the fence itself goes.
+        return "\n" + block[2] if fine else block[0]
+    return FENCE.sub(keep, text)
 
 
 def rules_for(code, entry, guides):
@@ -69,26 +93,34 @@ def rules_for(code, entry, guides):
         return ["code: must be open, view or private"]
     if code == "open":
         return []
-    found = [f"{key}: is only for open source projects" for key in ("start", "start_url", "download") if re.search(rf"(?m)^  {key}: ", entry)]
+    app = installer(code, entry)
+    found = [] if app else [f"{key}: is only for open source, or an official installer from the project's own releases" for key in ("start", "start_url", "download") if re.search(rf"(?m)^  {key}: ", entry)]
     for name, text in guides:
-        found += [f"{name}:{text.count(chr(10), 0, m.start()) + 1}: says how to run code that is not open source" for m in RUN.finditer(text)]
+        text = without_app_blocks(text, app) if app else text
+        for pattern in (SOURCE, BLOCK) if app else (SOURCE, BLOCK, INSTALL):
+            found += [f"{name}:{text.count(chr(10), 0, m.start()) + 1}: says how to run code that is not open source" for m in pattern.finditer(text)]
     if code == "private":
         found += ["repo: a private project has no link to its code"] if re.search(r"(?m)^  repo: ", entry) else []
         found += [f"{name}: links to GitHub, but the code is private" for name, text in guides if "github.com/" in text]
     return found
 
 
-def on_github(code, repo):
+def on_github(code, repo, app):
     """Is the repository still what the entry says it is?"""
-    raw = code == "open"
+    raw = code == "open" or app
     url = f"https://raw.githubusercontent.com/{repo}/HEAD/LICENSE" if raw else f"https://github.com/{repo}"
     try:
         with urllib.request.urlopen(url, timeout=20) as r:
-            return [] if not raw or LICENSE.search(r.read().decode(errors="replace")) else [f"{repo}: its license is not an open source one"]
+            text = r.read().decode(errors="replace") if raw else ""
     except urllib.error.HTTPError as error:
         if error.code != 404:
             raise
-        return [f"{repo}: no LICENSE file, or not public. It is not open" if raw else f"{repo}: not public any more. Use private"]
+        return [f"{repo}: no LICENSE file, or not public. It is not {code}" if raw else f"{repo}: not public any more. Use private"]
+    if code == "open" and not LICENSE.search(text):
+        return [f"{repo}: its license is not an open source one"]
+    if app and not re.search(r"\bofficial\b[^.]*\binstaller\b", text):
+        return [f"{repo}: its license does not say that people may use the official installer"]
+    return []
 
 
 def self_test():
@@ -98,6 +130,16 @@ def self_test():
         assert not rules_for("open", "", guide(text))
     assert rules_for("view", '  download: "x"', []) and rules_for("private", '  repo: "a/b"', []) and rules_for("", "", [])
     assert rules_for("private", "", guide("https://github.com/a/b"))
+    app = '  repo: "a/b"\n  start: "x"\n  start_url: "/docs/a/"\n  download: "https://github.com/a/b/releases/download/v1/App-setup.exe"\n'
+    for text in ["## Install it", "```bat\nApp-setup.exe /S\n```", "```text\n%LOCALAPPDATA%\\App\\data\n```"]:
+        assert not rules_for("view", app, guide(text)), f"false alarm: {text}"
+        assert rules_for("view", '  repo: "a/b"', guide(text)) and rules_for("private", "", guide(text)), f"missed: {text}"
+    for text in ["## Run it", "## Set it up", "## Build it", "Install it from source", "git clone https://github.com/a/b", "npm install", "python -m venv", "cargo build", "Copy `.env`", "http://127.0.0.1:80",
+                 "```bat\ncd app\n```", "```bat\nApp-setup.exe /S\nstart-dev.ps1\n```", "```bat\nApp-setup.exe && npm install\n```", "```bat\nApp-setup.exe; make\n```", "```text\nmake all\n```", "```text\n%APP%\\x & make\n```", "```bat\nApp-setup.exe"]:
+        assert rules_for("view", app, guide(text)), f"missed for an installer: {text}"
+    for wrong in [app.replace("com/a/b/rel", "com/c/d/rel"), app.replace("github.com", "example.com"), app.replace(".exe", ".zip"), app.replace('  repo: "a/b"\n', "")]:
+        assert len(rules_for("view", wrong, guide("## Install it"))) == 4, f"missed: {wrong}"
+    assert len(rules_for("private", app, [])) == 4
     assert not rules_for("view", '  repo: "a/b"', guide("## How it works\n\nThe game runs in rounds. See https://github.com/a/b"))
     bad = {
         "a.md": ["TOKEN=" + "abcd1234efgh", "C:\\Users\\" + "maria\\x", "me@" + "school.edu.ph", "0917 " + "123 4567"],
@@ -136,7 +178,7 @@ def portfolio():
         guides = [(p.relative_to(ROOT).as_posix(), p.read_text(encoding="utf-8")) for p in paths if p.is_file()]
         found += [f"{slug}: {problem}" for problem in rules_for(code, entry, guides)]
         if repo and code in ("open", "view"):
-            repos.append((code, repo[1]))
+            repos.append((code, repo[1], installer(code, entry)))
     with ThreadPoolExecutor(8) as pool:
         found += [p for problems in pool.map(lambda r: on_github(*r), repos) for p in problems]
     for doc in (ROOT / "_docs").rglob("*.md"):
