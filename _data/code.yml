@@ -1,0 +1,9 @@
+# What a reader may do with the code of a project. The id is "code" in projects.yml. The rules are in AGENTS.md.
+open:
+  name: Open source
+view:
+  name: Open to read only
+  note: You can read this code, but it has no open source license. Ask before you use, copy or run it.
+private:
+  name: Private
+  note: The code is private, so this page only says what the project does.
