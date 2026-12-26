@@ -29,22 +29,6 @@ It was built for a hackathon, INTERCICSKWELA V2.0, so some parts only look real.
 | Waits while they work | Starts, then slides to complete |
 | Pays, gets a receipt and rates | Rates the customer |
 
-## Run it
-
-```bash
-git clone https://github.com/kurtmccarver/Beavr.git
-cd Beavr
-npm install
-```
-
-Make a file named `.env.local` with your Supabase values:
-
-```ini
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-```
-
-Then run `npm run dev` and open [http://localhost:3000](http://localhost:3000). Never commit the service role key.
+## My part
 
 I worked on the frontend. The project is archived.
