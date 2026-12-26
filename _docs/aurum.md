@@ -36,36 +36,6 @@ description: "Aurum is a hackathon prototype of a credit bureau that runs on the
 
 Each agent has its own key and can do only its own job. The one that issues a score cannot revoke it. If one key leaks, the damage is smaller.
 
-## Where things are
-
-| Folder | What it holds |
-|---|---|
-| `contracts/` | The Rust contracts, made with Odra |
-| `api/` | The agents and a FastAPI server |
-| `web/` | The Next.js demo |
-| `scripts/` | Build, test and deploy scripts |
-| `docs/dev2/` | Setup, environment and deployment notes |
-
-## Run the parts
-
-Fill in `.env` files from `.env.example` in the main folder and in `api/`. You need a Casper test wallet, a CSPR.cloud key and a Supabase project.
-
-```bash
-# API, from api/
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-./start_api.sh
-```
-
-```bash
-# Demo, from web/
-pnpm install
-pnpm dev
-```
-
-The API answers at `http://localhost:8000/health`, and its routes are listed at `/docs`. To build the contracts, follow the [deployment notes](https://github.com/kuwarte/aurum/blob/main/docs/dev2/DEPLOYMENT.md). On Windows you need WSL.
-
 ## My part
 
 I wrote the smart contracts, the deployment scripts and their documentation, and connected the demo to the API.
