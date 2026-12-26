@@ -7,12 +7,12 @@ title: Docs for my projects
   <h1 class="display">Docs for my projects</h1>
   <p class="lead">Install guides, how-tos and honest limits for my apps, templates and school projects. Pick a project, or search for what you are stuck on.</p>
 </div>
-<button type="button" class="home-search" data-search-open aria-haspopup="dialog">{% include icon.html name='search' %}<span>Try “CSV”, “Discord” or “install”</span></button>
+<button type="button" class="home-search" data-search-open aria-haspopup="dialog">{% include icon.html name='search' %}<span>Try “CSV”, “Supabase” or “install”</span></button>
 <section class="tile tile-yellow home-start">
   <h2 class="display" id="use-today">What you can use today</h2>
   <ul>
     {%- for p in site.data.projects %}
-    {%- assign usable = false -%}{%- if p.status == 'ready' or p.status == 'prerelease' -%}{%- if p.start and p.code == 'open' -%}{%- assign usable = true -%}{%- endif -%}{%- endif -%}
+    {%- assign usable = false -%}{%- if p.status == 'ready' or p.status == 'prerelease' -%}{%- if p.start and p.code != 'private' -%}{%- assign usable = true -%}{%- endif -%}{%- endif -%}
     {%- if usable %}
     <li><a href="{{ p.start_url | relative_url }}">{{ p.start }}</a>{% include badge.html p=p %}</li>
     {%- endif %}
