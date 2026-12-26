@@ -2,9 +2,11 @@
 # status: ready, prerelease, wip, soon, prototype, done, old or archived (names are in statuses.yml).
 # group: an id from groups.yml.
 # portfolio: the last part of its address on zeankurt.vercel.app/projects/. Required: see AGENTS.md.
+# code: open (public, with an open source license), view (public, no license) or private. Required: see AGENTS.md.
 # start, start_url: a first step for the home page. Shown while the status is ready or prerelease.
 
 - slug: "clario"
+  code: "open"
   portfolio: "clario"
   start: "Install Clario on Windows"
   start_url: "/docs/clario/install/"
@@ -19,6 +21,7 @@
   download_label: "Download for Windows"
 
 - slug: "zen-bot"
+  code: "open"
   portfolio: "zen-bot"
   start: "Add Zen Bot to a Discord server"
   start_url: "/docs/zen-bot/"
@@ -32,6 +35,7 @@
   repo: "zekuuu/zen-bot"
 
 - slug: "nextjs-supabase-template"
+  code: "open"
   portfolio: "nextjs-supabase-template"
   start: "Start a Next.js and Supabase app"
   start_url: "/docs/nextjs-supabase-template/"
@@ -45,6 +49,7 @@
   repo: "zekuuu/nextjs-supabase-template"
 
 - slug: "nextjs-laravel-template"
+  code: "open"
   portfolio: "nextjs-laravel-template"
   start: "Start a Next.js and Laravel app"
   start_url: "/docs/nextjs-laravel-template/"
@@ -58,6 +63,7 @@
   repo: "zekuuu/nextjs-laravel-template"
 
 - slug: "stitchybot"
+  code: "open"
   portfolio: "stitchybot"
   name: "StitchyBot"
   group: "tools"
@@ -69,6 +75,7 @@
   repo: "zekuuu/StitchyBot"
 
 - slug: "cliniq"
+  code: "open"
   portfolio: "cliniq"
   name: "CLINIQ"
   group: "systems"
@@ -81,6 +88,7 @@
   team: true
 
 - slug: "salikop"
+  code: "open"
   portfolio: "salikop"
   name: "Salikop"
   group: "systems"
@@ -93,6 +101,7 @@
   team: true
 
 - slug: "dalisay"
+  code: "open"
   portfolio: "dalisay"
   name: "Dalisay"
   group: "systems"
@@ -106,6 +115,7 @@
   team_repo: true
 
 - slug: "lf-hub"
+  code: "open"
   portfolio: "lost-and-found-hub"
   name: "LF Hub"
   group: "systems"
@@ -118,6 +128,7 @@
   team: true
 
 - slug: "kokconnect"
+  code: "open"
   portfolio: "kokconnect"
   name: "KokConnect"
   group: "systems"
@@ -130,6 +141,7 @@
   team: true
 
 - slug: "aurum"
+  code: "view"
   portfolio: "aurum"
   name: "Aurum"
   group: "hackathons"
@@ -143,6 +155,7 @@
   team_repo: true
 
 - slug: "beavr"
+  code: "view"
   portfolio: "beavr"
   name: "Beavr"
   group: "hackathons"
@@ -156,6 +169,7 @@
   team_repo: true
 
 - slug: "namethat"
+  code: "view"
   portfolio: "namethat"
   name: "NameThat"
   group: "hackathons"
@@ -169,6 +183,7 @@
   team_repo: true
 
 - slug: "farmchain"
+  code: "open"
   portfolio: "farmchain"
   name: "FarmChain"
   group: "hackathons"
@@ -182,6 +197,7 @@
   team_repo: true
 
 - slug: "planpal"
+  code: "view"
   portfolio: "planpal"
   name: "PlanPal"
   group: "hackathons"
@@ -195,6 +211,7 @@
   team_repo: true
 
 - slug: "ctb-ui"
+  code: "view"
   portfolio: "capture-the-block-ui"
   name: "Capture The Block"
   group: "hackathons"
@@ -207,6 +224,7 @@
   team: true
 
 - slug: "pollen-panic"
+  code: "open"
   portfolio: "pollen-panic"
   name: "Pollen Panic"
   group: "coursework"
@@ -219,6 +237,7 @@
   team: true
 
 - slug: "bubble-sort-dashboard"
+  code: "view"
   portfolio: "stock-market-bubble-sort-visualizer"
   name: "Bubble sort dashboard"
   group: "coursework"
@@ -229,6 +248,7 @@
   repo: "zekuuu/PromptEngineering-DCIT25"
 
 - slug: "peppas-bot"
+  code: "view"
   portfolio: "peppas-shoppe-discord-bot"
   name: "Peppa’s Shoppe bot"
   group: "coursework"
