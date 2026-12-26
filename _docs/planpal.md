@@ -24,15 +24,6 @@ description: "PlanPal helps a group see where its money goes. An organization ma
 - **Vote:** members agree before money is spent
 - **Refund:** money that was not used can go back after a set time
 
-## Run it
+## My part
 
-```bash
-git clone https://github.com/kurtmccarver/plan-pal.git
-cd plan-pal
-npm install
-npm run dev
-```
-
-The pages use sample data from the `data` folder.
-
-I built the onboarding and sign-up pages.
+I built the onboarding and sign-up pages. The pages use sample data.
