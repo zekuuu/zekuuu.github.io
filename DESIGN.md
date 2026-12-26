@@ -54,6 +54,7 @@ The tree has three levels. It is built from `_data/groups.yml`, `_data/projects.
 - The sidebar scrolls by itself. It keeps its position between pages and brings the current link into view.
 - Its HTML is in the page once. On small screens `site.js` moves it into the menu and puts it back. Do not add a second copy.
 - Do not go deeper than three levels. Split the page or the project instead.
+- **A row is one surface.** The link and its arrow button get the same fill, on hover and on this page. Never give two halves of one row, field or box different hover colors.
 - Do not add icons, badges or counts to the tree.
 
 ## A page, from top to bottom
@@ -61,7 +62,7 @@ The tree has three levels. It is built from `_data/groups.yml`, `_data/projects.
 1. **Breadcrumb**: Docs / Group / Project / Page. The last item is not a link.
 2. **Title**: the only `h1`, from the front matter.
 3. **Lead**: the `description`, one or two sentences.
-4. **Facts and buttons**: status, year, stack, download and code. The role appears only on team projects. Only on the first page of a project.
+4. **Facts and buttons**: status, year, what a reader may do with the code, stack, download and code. Below them, one sentence if the code is not open source. All of it comes from `code:` in `projects.yml`, so do not write it in a guide. The role appears only on team projects. Only on the first page of a project.
 5. **On this page**: folded, under 1280px only.
 6. **Text**: starts at `##`. Never use `#` in a page.
 7. **Previous and next**: follows the order of the sidebar and crosses from one project to the next.
@@ -98,7 +99,7 @@ They are at the top of `assets/css/site.css`. Use the variable, never the value.
 
 **Shape.** Everything is square. Only `.tile` and callouts are rounded (6px, 8px from 640px).
 
-**Color has a meaning.** Green is ready, yellow is a note or in progress, orange is a warning or an error, blue is a link or the main button. There are two exceptions, both from the portfolio and both asked for by the owner: hovering a `.hover-fill` control fills it with a random accent, never the same twice in a row, and the scroll progress bar goes from blue to green, yellow and orange. Use an accent for decoration nowhere else.
+**Color has a meaning.** Green is ready, yellow is a note or in progress, orange is a warning or an error, blue is a link or the main button. There are two exceptions, both from the portfolio and both asked for by the owner: hovering a `.hover-fill` control fills it with a random accent, never the same twice in a row, and the scroll progress bar goes from blue to green, yellow and orange. Use an accent for decoration nowhere else. Every other hover, such as a sidebar row, a search result or previous and next, uses `--surface-2`.
 
 **Lines.** A black line separates parts of the frame, or opens and closes a table. A heading has space above it, not a line.
 
@@ -178,7 +179,21 @@ Keep all of these when you change something, even if the task does not mention t
 
 ## Motion
 
-Motion explains a change: the menu slides in (200ms), arrows turn (150ms), the header slides away (200ms), the theme grows from its button (450ms), and the progress bar shows how far down you are. Do not add entrance animations, loops or parallax.
+Everything that reacts moves a little, and nothing moves by itself. The rules are together under "Motion" in `site.css`. Add new parts there, not next to the component.
+
+| What | How | Time |
+|---|---|---|
+| Hover and focus | Fill, text, border and underline fade | 150ms |
+| Icons on hover | Move 1 to 3px the way they point: out, back, next, up, and the arrow of a sidebar row | 150ms |
+| Press | Buttons go down 1px | 150ms |
+| Sidebar lists, groups and "On this page" | Fold open and closed. Never when a page loads. | 200ms |
+| Search, pictures, back to top | Fade in and out | 200ms |
+| Small-screen menu, header | Slide in and out | 200ms |
+| New page | The text fades in, the frame stays | 180ms |
+| Copied | The button turns green until the word changes back | 150ms |
+| Theme | Grows from its button | 450ms |
+
+`prefers-reduced-motion` turns all of it off. Do not add loops, parallax, or parts that appear while you scroll.
 
 ## Do not
 
