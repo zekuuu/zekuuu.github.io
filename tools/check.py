@@ -5,7 +5,8 @@ This repository is public. It fails when a file that git would publish
 - shows a path, address or email from somebody's computer or life
 - is a picture with hidden data, such as where it was taken
 - loads code from another site, or writes unescaped HTML
-or when a project here is not listed on the portfolio.
+or when a project here is not listed on the portfolio, or a guide says how to
+run code that is not open source.
 
 It finds common mistakes, not all of them. Read the diff too.
 """
@@ -13,6 +14,7 @@ import re
 import subprocess
 import sys
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,7 +59,46 @@ def scan(name, data):
     return found
 
 
+LICENSE = re.compile(r"\b(MIT License|Apache License|GNU (Lesser |Affero )?General Public|BSD [23]-Clause|Redistribution and use in source|ISC License|Mozilla Public License|free and unencumbered|CC0)", re.I)
+RUN = re.compile(r"(?im)^#+ .*\b(run|install|installing|set (it )?up|setup|deploy|put it online|get the code|build (it|from))\b|^\s*(```|~~~)|\bgit clone\b|\b(npm|pnpm|yarn|npx|pip|composer|docker|artisan) \w+|\.env\b|\blocalhost\b")
+
+
+def rules_for(code, entry, guides):
+    """What is wrong with an entry and its guides, given what a reader may do with the code."""
+    if code not in ("open", "view", "private"):
+        return ["code: must be open, view or private"]
+    if code == "open":
+        return []
+    found = [f"{key}: is only for open source projects" for key in ("start", "start_url", "download") if re.search(rf"(?m)^  {key}: ", entry)]
+    for name, text in guides:
+        found += [f"{name}:{text.count(chr(10), 0, m.start()) + 1}: says how to run code that is not open source" for m in RUN.finditer(text)]
+    if code == "private":
+        found += ["repo: a private project has no link to its code"] if re.search(r"(?m)^  repo: ", entry) else []
+        found += [f"{name}: links to GitHub, but the code is private" for name, text in guides if "github.com/" in text]
+    return found
+
+
+def on_github(code, repo):
+    """Is the repository still what the entry says it is?"""
+    raw = code == "open"
+    url = f"https://raw.githubusercontent.com/{repo}/HEAD/LICENSE" if raw else f"https://github.com/{repo}"
+    try:
+        with urllib.request.urlopen(url, timeout=20) as r:
+            return [] if not raw or LICENSE.search(r.read().decode(errors="replace")) else [f"{repo}: its license is not an open source one"]
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+        return [f"{repo}: no LICENSE file, or not public. It is not open" if raw else f"{repo}: not public any more. Use private"]
+
+
 def self_test():
+    guide = lambda text: [("a.md", text)]
+    for text in ["## Run it", "```bash\nls\n```", "npm install", "Copy `.env`", "http://localhost:3000"]:
+        assert rules_for("view", "", guide(text)), f"missed: {text}"
+        assert not rules_for("open", "", guide(text))
+    assert rules_for("view", '  download: "x"', []) and rules_for("private", '  repo: "a/b"', []) and rules_for("", "", [])
+    assert rules_for("private", "", guide("https://github.com/a/b"))
+    assert not rules_for("view", '  repo: "a/b"', guide("## How it works\n\nThe game runs in rounds. See https://github.com/a/b"))
     bad = {
         "a.md": ["TOKEN=" + "abcd1234efgh", "C:\\Users\\" + "maria\\x", "me@" + "school.edu.ph", "0917 " + "123 4567"],
         "a.js": ["x.inner" + "HTML = y", "ghp_" + "a" * 36],
@@ -82,13 +123,22 @@ def portfolio():
         listed = set(re.findall(r"/projects/([\w-]+)</loc>", r.read().decode()))
     if not listed:
         return ["portfolio: its sitemap has no projects, so nothing could be compared"]
-    found, slugs = [], set()
+    found, slugs, repos = [], set(), []
     for entry in re.split(r"(?m)^(?=- slug: )", (ROOT / "_data/projects.yml").read_text(encoding="utf-8"))[1:]:
         slug = re.search(r'^- slug: "([^"]+)"', entry)[1]
         page = re.search(r'(?m)^  portfolio: "([^"]+)"', entry)
         slugs.add(slug)
         if not page or page[1] not in listed:
             found.append(f"{slug}: not on the portfolio")
+        code = (re.search(r'(?m)^  code: "([^"]+)"', entry) or ["", ""])[1]
+        repo = re.search(r'(?m)^  repo: "([^"]+)"', entry)
+        paths = [ROOT / f"_docs/{slug}.md", *(ROOT / f"_docs/{slug}").glob("*.md")]
+        guides = [(p.relative_to(ROOT).as_posix(), p.read_text(encoding="utf-8")) for p in paths if p.is_file()]
+        found += [f"{slug}: {problem}" for problem in rules_for(code, entry, guides)]
+        if repo and code in ("open", "view"):
+            repos.append((code, repo[1]))
+    with ThreadPoolExecutor(8) as pool:
+        found += [p for problems in pool.map(lambda r: on_github(*r), repos) for p in problems]
     for doc in (ROOT / "_docs").rglob("*.md"):
         project = re.search(r"(?m)^project: (\S+)", doc.read_text(encoding="utf-8"))
         if not project or project[1] not in slugs:
@@ -106,7 +156,7 @@ if __name__ == "__main__":
     try:
         problems += portfolio()
     except OSError as error:
-        problems.append(f"portfolio: could not be reached ({error}). Try again before you commit.")
+        problems.append(f"portfolio or GitHub: could not be reached ({error}). Try again before you commit.")
     if problems:
         sys.exit("\n".join(problems) + f"\n\n{len(problems)} to fix. Do not commit.")
     print(f"OK: {len(files)} files and every project checked")
