@@ -2,11 +2,12 @@
 # status: ready, prerelease, wip, soon, prototype, done, old or archived (names are in statuses.yml).
 # group: an id from groups.yml.
 # portfolio: the last part of its address on zeankurt.vercel.app/projects/. Required: see AGENTS.md.
-# code: open (public, with an open source license), view (public, no license) or private. Required: see AGENTS.md.
+# code: open (public, with an open source license), view (public, all rights reserved) or private. Required: see AGENTS.md.
+# download: an official installer, from the releases of the same repo. Not for private.
 # start, start_url: a first step for the home page. Shown while the status is ready or prerelease.
 
 - slug: "clario"
-  code: "open"
+  code: "view"
   portfolio: "clario"
   start: "Install Clario on Windows"
   start_url: "/docs/clario/install/"
@@ -21,18 +22,15 @@
   download_label: "Download for Windows"
 
 - slug: "zen-bot"
-  code: "open"
+  code: "private"
   portfolio: "zen-bot"
-  start: "Add Zen Bot to a Discord server"
-  start_url: "/docs/zen-bot/"
   name: "Zen Bot"
   group: "tools"
-  line: "A Discord bot you host yourself, for building embeds and watching role counts."
-  status: "ready"
+  line: "A self-hosted Discord bot that builds embeds and saves them as templates."
+  status: "done"
   year: 2026
-  role: "Developer"
-  stack: ["Node.js", "discord.js", "SQLite"]
-  repo: "zekuuu/zen-bot"
+  role: "Backend Developer"
+  stack: ["Node.js", "Discord.js", "JavaScript", "SQLite"]
 
 - slug: "nextjs-supabase-template"
   code: "open"
@@ -63,32 +61,30 @@
   repo: "zekuuu/nextjs-laravel-template"
 
 - slug: "stitchybot"
-  code: "open"
+  code: "private"
   portfolio: "stitchybot"
   name: "StitchyBot"
   group: "tools"
-  line: "An old Aoi.js starter for Discord bots."
+  line: "A template for Discord bots, made with Aoi.js for Replit."
   status: "old"
   year: 2022
-  role: "Author"
+  role: "Bot Developer"
   stack: ["Aoi.js", "Node.js"]
-  repo: "zekuuu/StitchyBot"
 
 - slug: "cliniq"
-  code: "open"
+  code: "private"
   portfolio: "cliniq"
   name: "CLINIQ"
   group: "systems"
-  line: "Clinic records, visits, medicine stock and reports for a school with one nurse."
+  line: "Manages and monitors visits to a school clinic."
   status: "wip"
   year: 2026
   role: "Lead Developer"
-  stack: ["React", "TypeScript", "Vite", "Laravel 13", "MariaDB"]
-  repo: "zekuuu/cliniq"
+  stack: ["React", "TypeScript", "Laravel", "Tailwind CSS", "MySQL"]
   team: true
 
 - slug: "salikop"
-  code: "open"
+  code: "private"
   portfolio: "salikop"
   name: "Salikop"
   group: "systems"
@@ -96,8 +92,7 @@
   status: "archived"
   year: 2026
   role: "Lead Developer"
-  stack: ["Next.js 16", "Laravel 13", "MySQL", "TypeScript"]
-  repo: "zekuuu/Centralized-Campus-Org-Event-Management"
+  stack: ["Next.js", "TypeScript", "Laravel", "MySQL"]
   team: true
 
 - slug: "dalisay"
@@ -115,7 +110,7 @@
   team_repo: true
 
 - slug: "lf-hub"
-  code: "open"
+  code: "private"
   portfolio: "lost-and-found-hub"
   name: "LF Hub"
   group: "systems"
@@ -123,12 +118,11 @@
   status: "done"
   year: 2025
   role: "Full-Stack Developer"
-  stack: ["Next.js", "Supabase", "Tailwind CSS"]
-  repo: "zekuuu/Lost-N-Found"
+  stack: ["Next.js", "Supabase", "Tailwind CSS", "PostgreSQL"]
   team: true
 
 - slug: "kokconnect"
-  code: "open"
+  code: "private"
   portfolio: "kokconnect"
   name: "KokConnect"
   group: "systems"
@@ -136,8 +130,7 @@
   status: "archived"
   year: 2026
   role: "Lead Developer"
-  stack: ["Next.js 16", "React 19", "TypeScript", "Leaflet"]
-  repo: "zekuuu/kokconnect"
+  stack: ["Next.js", "React", "TypeScript"]
   team: true
 
 - slug: "aurum"
@@ -211,33 +204,31 @@
   team_repo: true
 
 - slug: "ctb-ui"
-  code: "view"
+  code: "private"
   portfolio: "capture-the-block-ui"
   name: "Capture The Block"
   group: "hackathons"
-  line: "The screens of a blockchain game made for a 2025 conference."
+  line: "The screens of a blockchain game played in teams."
   status: "done"
   year: 2025
-  role: "Frontend Developer"
-  stack: ["Next.js", "Tailwind CSS"]
-  repo: "zekuuu/ctb-ui"
+  role: "Frontend / UI Developer"
+  stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"]
   team: true
 
 - slug: "pollen-panic"
-  code: "open"
+  code: "private"
   portfolio: "pollen-panic"
   name: "Pollen Panic"
   group: "coursework"
   line: "Pac-Man with a butterfly, bees and pollen, in Java."
   status: "done"
   year: 2025
-  role: "Team member"
+  role: "Java Developer"
   stack: ["Java", "Swing"]
-  repo: "zekuuu/Pacman-Java"
   team: true
 
 - slug: "bubble-sort-dashboard"
-  code: "view"
+  code: "private"
   portfolio: "stock-market-bubble-sort-visualizer"
   name: "Bubble sort dashboard"
   group: "coursework"
@@ -245,16 +236,14 @@
   status: "done"
   year: 2026
   stack: ["Java", "Swing"]
-  repo: "zekuuu/PromptEngineering-DCIT25"
 
 - slug: "peppas-bot"
-  code: "view"
+  code: "private"
   portfolio: "peppas-shoppe-discord-bot"
   name: "Peppa’s Shoppe bot"
   group: "coursework"
-  line: "Tickets, vouches and moderation for one Discord shop."
+  line: "A bot with its own commands, made for one Discord shop."
   status: "old"
-  year: 2024
-  stack: ["Aoi.js", "Node.js"]
-  repo: "zekuuu/Peppa-Slave"
+  year: 2023
+  stack: ["Aoi.js", "Discord.js", "Node.js"]
 
