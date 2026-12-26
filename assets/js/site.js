@@ -94,7 +94,10 @@
     menu.showModal();
     $('[aria-current]', nav)?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }));
-  menu.addEventListener('close', () => navHome.append(nav));
+  menu.addEventListener('close', async () => {
+    await Promise.allSettled(menu.getAnimations().map((a) => a.finished));
+    if (!menu.open) navHome.append(nav);
+  });
   matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && menu.close());
   $$('dialog').forEach((d) => {
     $$('[data-close]', d).forEach((b) => b.addEventListener('click', () => d.close()));
@@ -104,6 +107,7 @@
 
   /* Sidebar tree: open and close, and remember it. */
   nav.addEventListener('click', (e) => {
+    nav.classList.add('moves');
     const b = e.target.closest('.nav-toggle');
     if (!b) return;
     const open = b.getAttribute('aria-expanded') !== 'true';
@@ -211,9 +215,9 @@
   const copies = (b, text) => {
     const word = b.textContent;
     b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(text()); b.textContent = 'Copied'; }
+      try { await navigator.clipboard.writeText(text()); b.textContent = 'Copied'; b.classList.add('done'); }
       catch { b.textContent = 'Select it to copy'; }
-      setTimeout(() => (b.textContent = word), 1600);
+      setTimeout(() => { b.textContent = word; b.classList.remove('done'); }, 1600);
     });
   };
   $$('[data-copy]').forEach((b) => { b.hidden = false; copies(b, () => b.dataset.copy); });
