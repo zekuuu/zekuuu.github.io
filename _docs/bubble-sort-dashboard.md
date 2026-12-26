@@ -7,14 +7,12 @@ description: "A table of stocks that sorts itself in front of you. Every compari
 
 ## What you see
 
-- **Yellow rows** are the two being compared.
-- **The blue cell** is the value they are compared by.
-- **Moving rows** are being swapped.
+- The two rows being compared are highlighted.
+- Rows that change places move in front of you.
+- The table updates while it sorts.
 
-Sort by price, quantity or price change. The slider sets the speed, and the counters show how many comparisons and swaps it took.
+You choose what to sort by, and how fast it goes.
 
-## Why bubble sort
+## What it teaches
 
-Bubble sort is slow on long lists. In the worst case it takes about n² steps, and only n when the list is already sorted. That is why it is good for learning and not for real data.
-
-It was made for DCIT 25.
+It shows how bubble sort works, using stock market data. The code is also an exercise in object-oriented design, with ideas such as abstraction and the Strategy pattern.
