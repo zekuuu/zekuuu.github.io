@@ -27,8 +27,9 @@ layout: default
         {%- if show_repo %}<a class="btn hover-fill" href="https://github.com/{{ p.repo }}" target="_blank" rel="noopener noreferrer">{% if p.code == 'view' %}Read the code{% elsif p.team_repo %}Team code{% else %}Code{% endif %} on GitHub {% include icon.html name='out' %}</a>{% endif -%}
       </p>
       {%- endif %}
-      {%- if site.data.code[p.code].note %}
-      <p class="code-note">{{ site.data.code[p.code].note }}</p>
+      {%- assign note = site.data.code[p.code].note -%}{%- if p.code == 'view' and p.download -%}{%- assign note = site.data.code.view.installer_note -%}{%- endif -%}
+      {%- if note %}
+      <p class="code-note">{{ note }}</p>
       {%- endif %}
       {%- endif %}
     </div>
