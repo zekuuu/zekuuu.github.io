@@ -16,14 +16,19 @@ layout: default
         <div><dt class="label">My role</dt><dd>{{ p.role }}</dd></div>
         {%- endif %}
         <div><dt class="label">Year</dt><dd>{{ p.year }}</dd></div>
+        <div><dt class="label">Code</dt><dd>{{ site.data.code[p.code].name }}</dd></div>
         <div class="facts-wide"><dt class="label">Built with</dt><dd class="tags">{% for t in p.stack %}<span class="tag">{{ t }}</span>{% endfor %}</dd></div>
       </dl>
-      {%- if p.repo or p.download or p.live %}
+      {%- assign show_repo = false -%}{%- if p.repo and p.code != 'private' -%}{%- assign show_repo = true -%}{%- endif -%}
+      {%- if show_repo or p.download or p.live %}
       <p class="actions">
         {%- if p.download %}<a class="btn btn-primary hover-fill hover-fill-no-primary" href="{{ p.download }}">{{ p.download_label }}</a>{% endif -%}
         {%- if p.live %}<a class="btn hover-fill" href="{{ p.live }}" target="_blank" rel="noopener noreferrer">Live site {% include icon.html name='out' %}</a>{% endif -%}
-        {%- if p.repo %}<a class="btn hover-fill" href="https://github.com/{{ p.repo }}" target="_blank" rel="noopener noreferrer">{% if p.team_repo %}Team code{% else %}Code{% endif %} on GitHub {% include icon.html name='out' %}</a>{% endif -%}
+        {%- if show_repo %}<a class="btn hover-fill" href="https://github.com/{{ p.repo }}" target="_blank" rel="noopener noreferrer">{% if p.code == 'view' %}Read the code{% elsif p.team_repo %}Team code{% else %}Code{% endif %} on GitHub {% include icon.html name='out' %}</a>{% endif -%}
       </p>
+      {%- endif %}
+      {%- if site.data.code[p.code].note %}
+      <p class="code-note">{{ site.data.code[p.code].note }}</p>
       {%- endif %}
       {%- endif %}
     </div>

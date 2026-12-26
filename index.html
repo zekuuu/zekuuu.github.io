@@ -12,7 +12,8 @@ title: Docs for my projects
   <h2 class="display" id="use-today">What you can use today</h2>
   <ul>
     {%- for p in site.data.projects %}
-    {%- if p.start and p.status == 'ready' or p.start and p.status == 'prerelease' %}
+    {%- assign usable = false -%}{%- if p.status == 'ready' or p.status == 'prerelease' -%}{%- if p.start and p.code == 'open' -%}{%- assign usable = true -%}{%- endif -%}{%- endif -%}
+    {%- if usable %}
     <li><a href="{{ p.start_url | relative_url }}">{{ p.start }}</a>{% include badge.html p=p %}</li>
     {%- endif %}
     {%- endfor %}
