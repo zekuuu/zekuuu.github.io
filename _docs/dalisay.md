@@ -25,14 +25,13 @@ Accounts are made by an admin. There is no public sign-up.
 
 People sign in with email and password and get a Sanctum token. Every address on the API also checks the role.
 
-## Before you run it
+## What does not work
 
-The repository does not have everything a new copy needs:
+- **Sending and approving a room request.** Both need a stored procedure in the database, `sp_submit_room_request` and `sp_approve_request`. The code calls them, but they are not in the repository.
+- **The schedule page of the admin.** It fails as soon as there is a booking to show. The same schedule appears under reports.
+- **Forgot password.** It does not send an email. An admin can set a new password.
+- **Departments, courses and sections.** The API can manage them, but there are no screens for it.
 
-- Sending and approving a room request call two stored procedures, `sp_submit_room_request` and `sp_approve_request`. They are not in the code.
-- The page for buildings reads a `buildings` table that no migration creates.
-- "Forgot password" does not send an email.
-
-You can read the code and run most screens, but room requests will fail until those procedures exist.
+Everything else in the table above answered when it was tried with the sample data. [Run it](/docs/dalisay/run-it/) has the steps.
 
 The [system documentation](https://github.com/kurtmccarver/Automated-Faculty-Load-Room-Scheduler/blob/main/SYSTEM_DOCUMENTATION.md) covers each table, route and flow.
