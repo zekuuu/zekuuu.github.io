@@ -1,7 +1,7 @@
 # Every project on the site, in the order it appears.
 # status: ready, prerelease, wip, soon, prototype, done, old or archived (names are in statuses.yml).
 # group: an id from groups.yml.
-# portfolio: the last part of its address on zeankurt.vercel.app/projects/. Required: see AGENTS.md.
+# portfolio: the last part of its address, zeankurt.vercel.app/<portfolio>. Every guide links to it. Required: see AGENTS.md.
 # code: open (public, with an open source license), view (public, all rights reserved) or private. Required: see AGENTS.md.
 # download: an official installer, from the releases of the same repo. Not for private.
 # start, start_url: a first step for the home page. Shown while the status is ready or prerelease.
