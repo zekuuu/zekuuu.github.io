@@ -148,8 +148,9 @@ def self_test():
         assert len(rules_for("view", wrong, guide("## Install it"))) == 4, f"missed: {wrong}"
     assert len(rules_for("private", app, [])) == 4
     assert not rules_for("view", '  repo: "a/b"', guide("## How it works\n\nThe game runs in rounds. See https://github.com/a/b"))
-    page = "<loc>https://zeankurt.vercel.app/{}</loc>".format
+    page = "<loc>https://www.zeankurt.dev/{}</loc>".format
     assert listed_projects(page("projects/clario") + page("beavr")) == {"clario", "beavr"}
+    assert listed_projects("<loc>https://zeankurt.vercel.app/beavr</loc>") == {"beavr"} and not listed_projects("<loc>https://example.com/beavr</loc>")
     assert not listed_projects(page("") + page("projects") + page("uses") + page("photography/events"))
     v2 = "https://github.com/a/b/releases/download/v2/x.exe"
     assert newer_release(v2, [{"tag_name": "v3"}, {"tag_name": "v2"}]) == "v3"
@@ -177,11 +178,11 @@ def published():
 def listed_projects(sitemap):
     """Project names in the portfolio's sitemap. A project page is at /projects/<name> or at /<name>."""
     pages = {"projects", "uses", "how-i-work", "events", "photography"}
-    return set(re.findall(r"<loc>https://zeankurt\.vercel\.app/(?:projects/)?([\w-]+)</loc>", sitemap)) - pages
+    return set(re.findall(r"<loc>https://(?:www\.zeankurt\.dev|zeankurt\.vercel\.app)/(?:projects/)?([\w-]+)</loc>", sitemap)) - pages
 
 
 def portfolio():
-    with urllib.request.urlopen("https://zeankurt.vercel.app/sitemap.xml", timeout=20) as r:
+    with urllib.request.urlopen("https://www.zeankurt.dev/sitemap.xml", timeout=20) as r:
         listed = listed_projects(r.read().decode())
     if not listed:
         return ["portfolio: its sitemap has no projects, so nothing could be compared"]
