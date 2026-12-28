@@ -141,6 +141,9 @@ def self_test():
         assert len(rules_for("view", wrong, guide("## Install it"))) == 4, f"missed: {wrong}"
     assert len(rules_for("private", app, [])) == 4
     assert not rules_for("view", '  repo: "a/b"', guide("## How it works\n\nThe game runs in rounds. See https://github.com/a/b"))
+    page = "<loc>https://zeankurt.vercel.app/{}</loc>".format
+    assert listed_projects(page("projects/clario") + page("beavr")) == {"clario", "beavr"}
+    assert not listed_projects(page("") + page("projects") + page("uses") + page("photography/events"))
     assert LICENSE.search("MIT No Attribution") and not LICENSE.search("All rights reserved")
     bad = {
         "a.md": ["TOKEN=" + "abcd1234efgh", "C:\\Users\\" + "maria\\x", "me@" + "school.edu.ph", "0917 " + "123 4567"],
@@ -161,9 +164,15 @@ def published():
     return sorted({n for n in out.decode().split("\0") if n and (ROOT / n).is_file()})
 
 
+def listed_projects(sitemap):
+    """Project names in the portfolio's sitemap. A project page is at /projects/<name> or at /<name>."""
+    pages = {"projects", "uses", "how-i-work", "events", "photography"}
+    return set(re.findall(r"<loc>https://zeankurt\.vercel\.app/(?:projects/)?([\w-]+)</loc>", sitemap)) - pages
+
+
 def portfolio():
     with urllib.request.urlopen("https://zeankurt.vercel.app/sitemap.xml", timeout=20) as r:
-        listed = set(re.findall(r"/projects/([\w-]+)</loc>", r.read().decode()))
+        listed = listed_projects(r.read().decode())
     if not listed:
         return ["portfolio: its sitemap has no projects, so nothing could be compared"]
     found, slugs, repos = [], set(), []
