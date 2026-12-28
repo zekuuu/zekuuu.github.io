@@ -7,7 +7,7 @@ description: "A Next.js client and a Laravel API in one repository, started with
 
 ## What you need
 
-Node.js with npm, PHP 8.3 or newer, and Composer.
+Node.js with npm, PHP 8.4.1 or newer, and Composer. Next.js needs Node.js 20.9 or newer.
 
 ## Start a project
 
@@ -40,7 +40,12 @@ To check the API, open `http://localhost:8000/api/v1/health`.
 
 ## Choose a database
 
-None is chosen for you. In `server/.env`, set `DB_CONNECTION` to `mysql`, `pgsql` or `sqlite` and fill in the rest, then run `php artisan migrate` in `server/`.
+None is chosen for you, and the template has no tables yet. In `server/.env`:
+
+- **MySQL or PostgreSQL:** set `DB_CONNECTION` to `mysql` or `pgsql` and fill in the other `DB_` lines.
+- **SQLite:** set `DB_CONNECTION` to `sqlite`, delete the line `DB_DATABASE=`, and make an empty file named `database.sqlite` in `server/database`.
+
+Run `php artisan migrate` in `server/` to check the connection. "Nothing to migrate" means it works.
 
 ## Routes that are ready
 
@@ -52,7 +57,7 @@ POST  /api/v1/login
 POST  /api/v1/logout
 ```
 
-The register, login and logout routes are placeholders. Write their logic in `server/app/Http/Controllers/Api/AuthController.php`.
+The register, login and logout routes are placeholders. [Add login](/docs/nextjs-laravel-template/add-login/) fills them in. The [reference](/docs/nextjs-laravel-template/reference/) shows what each one answers today.
 
 ## Where things go
 
@@ -63,15 +68,6 @@ The register, login and logout routes are placeholders. Write their logic in `se
 | API routes | `server/routes/api.php` |
 | The shape of every answer | `server/app/Http/Responses/ApiResponse.php` |
 
-## Add login with Sanctum
-
-For login with cookies, the client asks for `/sanctum/csrf-cookie` before it signs in. The template does not do this yet. When you add it:
-
-- set `SANCTUM_STATEFUL_DOMAINS=localhost:3000,127.0.0.1:3000`
-- set `SESSION_DOMAIN=localhost`
-- allow `http://localhost:3000` in the CORS settings
-- turn on `withCredentials` in Axios
-
 ## Put it online
 
-The client can go on Vercel. Laravel needs a host that runs PHP, such as Laravel Forge, Render, Railway or Fly.io. Change every localhost value to your real addresses, and set `NEXT_PUBLIC_API_URL` with `/api/v1` at the end.
+The client can go on Vercel. Laravel needs a host that runs PHP, such as Laravel Forge, Render, Railway or Fly.io. Change every localhost value to your real addresses, and set `NEXT_PUBLIC_API_URL` with `/api/v1` at the end. Turn off `APP_DEBUG`, and set the other values in the [reference](/docs/nextjs-laravel-template/reference/#settings-of-the-server).
