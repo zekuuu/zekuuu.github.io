@@ -6,6 +6,7 @@ layout: default
 <main id="main" class="doc-main" tabindex="-1">
 <article>
     <div class="doc-head">
+      {%- comment -%} A help page has no project, so it uses only the breadcrumb, title, lead and text. {%- endcomment -%}
       {% include crumbs.html p=p root=root %}
       <h1 class="display">{{ page.title }}</h1>
       <p class="lead">{{ page.description }}</p>
