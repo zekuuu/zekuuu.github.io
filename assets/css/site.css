@@ -399,6 +399,14 @@ dialog:not([open]), dialog:not([open])::backdrop, .to-top[hidden] { opacity: 0; 
   .menu[open] { opacity: 1; transform: translateX(-100%); }
 }
 
+/* Crossfade between pages. The theme switch uses its own reveal. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; types: page; }
+  html:active-view-transition-type(page) main { animation: none; }
+  html:active-view-transition-type(page)::view-transition-old(root) { animation: appear .18s ease-out reverse; }
+  html:active-view-transition-type(page)::view-transition-new(root) { animation: appear .18s ease-out; }
+}
+
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: theme-reveal .45s cubic-bezier(.2, .8, .2, 1); }
 @keyframes theme-reveal { from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0)); } to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0)); } }
