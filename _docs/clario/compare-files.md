@@ -43,10 +43,12 @@ For each rule, choose how Clario pairs the rows and how strict it is.
 | Strictness | What passes |
 |---|---|
 | Exact | Only the same characters |
-| Normalized exact | The same text after simple cleaning |
+| Exact text, ignore case | The same text, with any capitals or extra spaces |
 | Similar text | Text that differs only in capitals, spaces or punctuation, so "500 g," matches "500g" |
-| Number tolerance | Numbers within the gap you allow |
+| Numeric tolerance | Numbers within the gap you allow |
 | Currency tolerance | Amounts within the gap you allow |
+
+[Rules and field types](/docs/clario/rules/) explains every setting.
 
 Clario does not guess at misspelled words. "Bond paper" and "Band paper" will be listed as different.
 
@@ -56,7 +58,7 @@ Results are grouped by rule and marked high, medium or low. Each one shows both 
 
 ## 6. Save the report
 
-Click **Export report** for a PDF with the summary and every difference. The session is saved too, so you can open it later from the first page.
+Click **Export report** for a PDF with the summary and every difference. The [session](/docs/clario/sessions-and-reports/) is saved too, so you can open it later.
 
 ## If something does not work
 
@@ -65,3 +67,5 @@ Click **Export report** for a PDF with the summary and every difference. The ses
 **Totals show as blank or old.** Open the file in Excel, let it calculate, save it, and add it again.
 
 **Almost every row is different.** The rows are probably paired the wrong way. Check the pairing first, before the strictness.
+
+There is more in [Fix a problem](/docs/clario/fix-a-problem/).
