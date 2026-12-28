@@ -54,7 +54,7 @@ The tree has three levels. It is built from `_data/groups.yml`, `_data/projects.
 - The sidebar scrolls by itself. It keeps its position between pages and brings the current link into view.
 - Its HTML is in the page once. On small screens `site.js` moves it into the menu and puts it back. Do not add a second copy.
 - Do not go deeper than three levels. Split the page or the project instead.
-- **A row is one surface.** The link and its arrow button get the same fill, on hover and on this page. Never give two halves of one row, field or box different hover colors.
+- **A row is one surface.** The link and its arrow button get the same fill, on hover and on this page. Never give two halves of one row, field or box different hover colors. A vertical line separates the project link from its arrow button. Hovering underlines the link or outlines the button.
 - Do not add icons, badges or counts to the tree.
 
 ## A page, from top to bottom

@@ -171,7 +171,11 @@ summary::-webkit-details-marker { display: none; }
 .nav-group summary .icon { color: var(--ink-muted); }
 details[open] > summary .icon, .nav-toggle[aria-expanded="true"] .icon { transform: rotate(90deg); }
 .nav-row { display: flex; }
-.nav-toggle { display: grid; width: 2.25rem; flex: none; place-items: center; border: 0; background: none; color: var(--ink-muted); }
+.nav-toggle { display: grid; width: 2.25rem; flex: none; place-items: center; border: 0; border-left: 1px solid currentColor; background: none; color: var(--ink-muted); }
+@media (hover: hover) {
+  .nav-row .nav-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .nav-toggle:hover:not(:focus-visible) { outline: 1px solid currentColor; outline-offset: -1px; }
+}
 .side-nav li li a { display: flex; min-height: 2rem; align-items: center; padding: .3rem .5rem; font-size: .875rem; text-decoration: none; }
 .side-nav li li a:not([aria-current="page"]) { color: var(--ink-muted); }
 .side-nav li li a:not([aria-current="page"]):hover, .side-nav li li a[aria-current="location"] { color: var(--ink); }
