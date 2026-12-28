@@ -5,7 +5,7 @@ order: 0
 description: "Clario compares two spreadsheets on your own Windows computer and lists every row that does not match. Use it to check a supplier quotation against an approved request, or any list against another."
 ---
 
-> Clario 0.1.1 is a pre-release. It works on Windows only, and the setup file is not code-signed yet, so Windows shows a warning when you open it. [Installing Clario](/docs/clario/install/) explains what to click.
+> Clario 0.1.2 is a pre-release. It works on Windows only, and the setup file is not code-signed yet, so Windows shows a warning when you open it. [Installing Clario](/docs/clario/install/) explains what to click.
 
 ## What it checks
 
