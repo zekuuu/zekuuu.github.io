@@ -1,5 +1,5 @@
 {%- comment -%}
-The sidebar tree: group, project, then its pages. A project with one page lists the sections of that page.
+The sidebar tree: group, project, then its pages. The help pages come last. A project with one page lists the sections of that page.
 It is in the HTML once. On small screens site.js moves it into the menu.
 {%- endcomment -%}
 <nav class="side-nav" aria-label="All docs" data-nav>
@@ -31,5 +31,14 @@ It is in the HTML once. On small screens site.js moves it into the menu.
 </details>
 {%- endif -%}
 {%- endfor %}
+<details class="nav-group" data-group="help" open>
+<summary>Help{% include icon.html name='chevron' %}</summary>
+<ul>
+{%- assign nav_help = site.help | sort: 'order' -%}
+{%- for nav_h in nav_help %}
+<li><div class="nav-row"><a class="nav-link" href="{{ nav_h.url | relative_url }}"{% if nav_h.url == page.url %} aria-current="page"{% endif %}>{{ nav_h.nav | default: nav_h.title }}</a></div></li>
+{%- endfor %}
+</ul>
+</details>
 </nav>
 <script>(function(){var n=document.querySelector('[data-nav]');try{JSON.parse(localStorage.getItem('nav-closed')||'[]').forEach(function(id){var d=n.querySelector('[data-group="'+id+'"]');if(d&&!d.querySelector('[aria-current],.within'))d.open=false});n.scrollTop=+sessionStorage.getItem('nav-y')||0}catch(e){}var c=n.querySelector('[aria-current]');if(!c)return;var a=c.getBoundingClientRect(),b=n.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)n.scrollTop+=a.top-b.top-b.height/3})()</script>
