@@ -39,11 +39,11 @@ The frame stops growing at 90rem, stays centered, and has a line on both sides f
 
 ## Sidebar
 
-The tree has three levels. It is built from `_data/groups.yml`, `_data/projects.yml` and the front matter in `_docs`. Never write a link into it by hand.
+The tree has three levels. It is built from `_data/groups.yml`, `_data/projects.yml` and the front matter in `_docs`. Never write a link into it by hand. The last group, Help, comes from `_help` and has no projects, so its pages are at level 2.
 
 | Level | What it is | Behavior |
 |---|---|---|
-| 1. Group | A name from `groups.yml` | Opens and closes. Open by default. The browser remembers closed groups. A group with no projects is not shown. |
+| 1. Group | A name from `groups.yml`, then Help | Opens and closes. Open by default. The browser remembers closed groups. A group with no projects is not shown. |
 | 2. Project | A link to its first page, with a separate arrow button | The arrow opens its children without leaving the page. Only the current project starts open. |
 | 3. Page or section | The other pages of the project. If the project has one page, the `##` headings of that page. | Links |
 
@@ -59,7 +59,7 @@ The tree has three levels. It is built from `_data/groups.yml`, `_data/projects.
 
 ## A page, from top to bottom
 
-1. **Breadcrumb**: Docs / Group / Project / Page. The last item is not a link.
+1. **Breadcrumb**: Docs / Group / Project / Page, or Docs / Help / Page. The last item is not a link.
 2. **Title**: the only `h1`, from the front matter.
 3. **Lead**: the `description`, one or two sentences.
 4. **Facts and buttons**: status, year, what a reader may do with the code, stack, download and code. Below them, one sentence if the code is not open source. All of it comes from `code:` in `projects.yml`, so do not write it in a guide. The role appears only on team projects. Only on the first page of a project.
@@ -73,7 +73,7 @@ There is no "Edit this page" link: only the owner can edit, so it is no use to a
 
 ## The home page
 
-An index, in this order: title, one sentence, **What you can use today**, then every project by group. The yellow box lists only projects with the status `ready` or `prerelease`, each with a first step and its status. Do not feature a project in a second place on the page.
+An index, in this order: title, one sentence, **What you can use today**, then every project by group, then Help. The yellow box lists only projects with the status `ready` or `prerelease`, each with a first step and its status. Do not feature a project in a second place on the page.
 
 ## Tokens
 
