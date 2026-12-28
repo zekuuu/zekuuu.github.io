@@ -4,7 +4,7 @@ The documentation site for my projects, at [zekuuu.github.io](https://zekuuu.git
 
 ## Change a guide
 
-Every page is a Markdown file in `_docs`. Edit it on GitHub and commit. The site updates in a minute or two.
+Every guide is a Markdown file in `_docs`. The pages about the site itself are in `_help`. Edit it on GitHub and commit. The site updates in a minute or two.
 
 ## Add a project
 
@@ -24,6 +24,10 @@ bundle exec jekyll serve
 ```
 
 Then open http://localhost:4000.
+
+## License
+
+The text, pictures, design and code of this site are [all rights reserved](LICENSE). Code examples from open source projects follow the license of that project.
 
 ## Design
 
