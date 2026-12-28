@@ -38,8 +38,10 @@ The [step by step guide](/docs/clario/compare-files/) walks through one comparis
 | What | Limit |
 |---|---|
 | File types | `.xlsx`, `.xls` and `.csv` |
+| Files | 10 in one session |
 | Size | 50 MB for one file, 105 MB for all files together |
 | Sheet | 200,000 rows, 500 columns or 2 million cells |
+| Workbook | 50 sheets, without macros |
 | CSV | Separated by commas, semicolons or tabs, saved as UTF-8 or Windows-1252 |
 | Numbers | Comma for thousands and a period for decimals, as in `1,250.50` |
 
