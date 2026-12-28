@@ -2,7 +2,7 @@
 project: clario
 title: "Updates and your data"
 nav: "Updates and data"
-order: 3
+order: 5
 description: "Where Clario keeps your sessions, how it updates, and what stays when you uninstall."
 ---
 
