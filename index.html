@@ -38,4 +38,17 @@ title: Docs for my projects
 </section>
 {%- endif -%}
 {%- endfor %}
+<section class="group">
+  <h2 class="display" id="help">Help</h2>
+  <p>About this site, and what to do when a guide is not enough.</p>
+  <ul class="rows">
+    {%- assign help = site.help | sort: 'order' -%}
+    {%- for h in help %}
+    <li>
+      <h3><a href="{{ h.url | relative_url }}">{{ h.nav | default: h.title }}</a></h3>
+      <p class="row-line">{{ h.description }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
 </main>
