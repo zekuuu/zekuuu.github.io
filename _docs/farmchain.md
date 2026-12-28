@@ -13,6 +13,15 @@ description: "FarmChain was made for the ICP Hub Philippines iThink Hackathon, w
 | Screens | Next.js | `frontend/` |
 | Hosting | Internet Computer (ICP) | `dfx.json` |
 
+## What works and what is a demo
+
+| Part | State |
+|---|---|
+| Screens for farmers and buyers, the market, the cart and messages | Built, with sample data |
+| Backend in the public code | One test function that says hello. It does not keep crops, orders or loans. |
+| Loans, wallet and payments | Screens only |
+| Connection to the backend | Works only with a network on your own computer |
+
 ## Run it
 
 You need the [DFX SDK](https://internetcomputer.org/docs/building-apps/getting-started/install) and pnpm. On Windows, run the `dfx` commands in WSL.
@@ -53,6 +62,14 @@ You need the [DFX SDK](https://internetcomputer.org/docs/building-apps/getting-s
    cd frontend
    pnpm run dev
    ```
+
+## If something does not work
+
+| You see | Do this |
+|---|---|
+| The screens cannot find `backend.did.js` | Do step 4 again. The folder must be `frontend/src/declarations`. |
+| The page fails after you start it | The local network must be running. `dfx start --background` starts it. |
+| The backend ID is missing | Check that `.env.local` is inside `frontend`, then restart the screens |
 
 ## The team
 
