@@ -1,6 +1,6 @@
 # zekuuu.github.io
 
-The documentation site for my projects, at [zekuuu.github.io](https://zekuuu.github.io). GitHub Pages builds it with Jekyll every time `main` changes. There is nothing to deploy by hand.
+The documentation site for my projects, at [docs.zeankurt.dev](https://docs.zeankurt.dev). GitHub Pages builds it with Jekyll every time `main` changes. There is nothing to deploy by hand.
 
 ## Change a guide
 

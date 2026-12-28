@@ -1,6 +1,6 @@
 # For agents working on this repository
 
-The documentation site for Zean Kurt Balboa's projects, at https://zekuuu.github.io. It is plain Jekyll. GitHub Pages builds it from `main`, folder `/ (root)`, so **a push to `main` publishes the site**.
+The documentation site for Zean Kurt Balboa's projects, at https://docs.zeankurt.dev. It is plain Jekyll. GitHub Pages builds it from `main`, folder `/ (root)`, so **a push to `main` publishes the site**.
 
 **Everything here is public**: every file, commit message, branch and old version. Read "Security" below before you add, commit or push anything.
 
