@@ -237,6 +237,7 @@ details[open] > summary .icon, .nav-toggle[aria-expanded="true"] .icon { transfo
 .rows h3 a:focus-visible { outline: none; }
 .rows li:has(a:focus-visible) { outline: 2px solid var(--primary); outline-offset: -2px; }
 .row-line { color: var(--ink-muted); font-size: .9375rem; line-height: 1.5; }
+.row-line:last-child { grid-column: 1 / -1; }
 .row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: .35rem; }
 .row-meta .label { color: var(--ink-muted); }
 @media (min-width: 640px) {
