@@ -60,7 +60,7 @@ def scan(name, data):
     return found
 
 
-LICENSE = re.compile(r"\b(MIT License|Apache License|GNU (Lesser |Affero )?General Public|BSD [23]-Clause|Redistribution and use in source|ISC License|Mozilla Public License|free and unencumbered|CC0)", re.I)
+LICENSE = re.compile(r"\b(MIT License|MIT No Attribution|Apache License|GNU (Lesser |Affero )?General Public|BSD [23]-Clause|Redistribution and use in source|ISC License|Mozilla Public License|free and unencumbered|CC0)", re.I)
 # Working with source code. Never allowed in a guide that is not open.
 SOURCE = re.compile(r"(?im)^#+ .*\b(run|set (it )?up|setup|deploy|put it online|get the code|build (it|from))\b|\bfrom source\b|\bgit clone\b|\bclone (the|this|its) (code|repo|repository|project)\b|\b(npm|pnpm|yarn|npx|pip|composer|docker|artisan) \w+|\b(python|py) -m\b|\bcargo (run|build|test|install)\b|\bjavac\b|\.env\b|\blocalhost\b|\b127\.0\.0\.1\b")
 # Allowed only for open source, or for a "view" project with an official installer.
@@ -141,6 +141,7 @@ def self_test():
         assert len(rules_for("view", wrong, guide("## Install it"))) == 4, f"missed: {wrong}"
     assert len(rules_for("private", app, [])) == 4
     assert not rules_for("view", '  repo: "a/b"', guide("## How it works\n\nThe game runs in rounds. See https://github.com/a/b"))
+    assert LICENSE.search("MIT No Attribution") and not LICENSE.search("All rights reserved")
     bad = {
         "a.md": ["TOKEN=" + "abcd1234efgh", "C:\\Users\\" + "maria\\x", "me@" + "school.edu.ph", "0917 " + "123 4567"],
         "a.js": ["x.inner" + "HTML = y", "ghp_" + "a" * 36],
