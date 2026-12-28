@@ -18,7 +18,7 @@
   year: 2026
   stack: ["Tauri", "React", "TypeScript", "FastAPI", "SQLite"]
   repo: "zekuuu/clario"
-  download: "https://github.com/zekuuu/clario/releases/download/v0.1.1/Clario_0.1.1_x64-setup.exe"
+  download: "https://github.com/zekuuu/clario/releases/download/v0.1.2/Clario_0.1.2_x64-setup.exe"
   download_label: "Download for Windows"
 
 - slug: "zen-bot"
