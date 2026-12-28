@@ -25,9 +25,14 @@ collections:
   docs:
     output: true
     permalink: /docs/:path/
+  help:
+    output: true
+    permalink: /help/:path/
 
 defaults:
   - scope: { path: "", type: docs }
+    values: { layout: doc, order: 10, image: /assets/img/og.png }
+  - scope: { path: "", type: help }
     values: { layout: doc, order: 10, image: /assets/img/og.png }
   - scope: { path: "" }
     values: { image: /assets/img/og.png }
@@ -39,4 +44,4 @@ plugins:
   - jekyll-sitemap
   - jekyll-include-cache
 
-exclude: [README.md, AGENTS.md, CLAUDE.md, GEMINI.md, DESIGN.md, memory, Gemfile, Gemfile.lock, vendor, tools]
+exclude: [README.md, LICENSE, AGENTS.md, CLAUDE.md, GEMINI.md, DESIGN.md, memory, Gemfile, Gemfile.lock, vendor, tools]
