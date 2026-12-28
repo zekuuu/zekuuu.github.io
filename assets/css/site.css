@@ -161,7 +161,7 @@ mark { background: var(--block-yellow); color: var(--on-block); }
 .nav-link { display: flex; min-height: 2.25rem; min-width: 0; flex: 1; align-items: center; padding: .35rem .75rem; text-decoration: none; overflow-wrap: anywhere; }
 .nav-link.within { font-weight: 600; }
 /* A row is one surface: the link and its arrow button always share the same fill. */
-@media (hover: hover) { .nav-home:hover, .nav-group summary:hover, .nav-row:hover, .side-nav li li a:hover { background: var(--surface-2); } .nav-row:hover .nav-toggle, .nav-group summary:hover .icon { color: var(--ink); } }
+@media (hover: hover) { .nav-home:hover, .nav-group summary:hover, .nav-row:hover, .side-nav li li a:not([aria-current="page"]):hover { background: var(--surface-2); } .nav-row:hover .nav-toggle, .nav-group summary:hover .icon { color: var(--ink); } }
 .side-nav .nav-row:has([aria-current="page"]), .side-nav a[aria-current="page"] { background: var(--ink); color: var(--bg); }
 .side-nav .nav-row:has([aria-current="page"]) .nav-toggle { color: var(--bg); }
 .side-nav .nav-row:has([aria-current="page"]) :focus-visible { outline-color: var(--bg); outline-offset: -4px; }
