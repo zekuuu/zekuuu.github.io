@@ -53,7 +53,7 @@ def scan(name, data):
     if b"\0" in data or name == "tools/check.py":
         return found
     text = data.decode("utf-8", errors="replace")
-    rules = {**TEXT, **CODE} if end in {".html", ".js", ".css"} or name.startswith("_docs/") else TEXT
+    rules = {**TEXT, **CODE} if end in {".html", ".js", ".css"} or name.startswith(("_docs/", "_help/")) else TEXT
     for kind, pattern in rules.items():
         found += [f"{name}:{text.count(chr(10), 0, m.start()) + 1}: {kind}" for m in re.finditer(pattern, text)]
     found += [f"{name}: email address that is not approved" for m in EMAIL.finditer(text) if m[0].lower() not in EMAILS]
