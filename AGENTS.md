@@ -11,7 +11,7 @@ Read [DESIGN.md](DESIGN.md) before you change a layout, a style or a script.
 **Only projects listed on the portfolio, at https://zeankurt.vercel.app/projects.** The portfolio decides. This site never lists a project first.
 
 - Before you add or edit a project, open its page on the portfolio. No page there means no guide here, even if the owner's GitHub has the code.
-- Every entry in `_data/projects.yml` needs `portfolio:`, the last part of that address. For https://zeankurt.vercel.app/projects/lost-and-found-hub it is `lost-and-found-hub`.
+- Every entry in `_data/projects.yml` needs `portfolio:`, the last part of that address. For https://zeankurt.vercel.app/lost-and-found-hub it is `lost-and-found-hub`.
 - If a project leaves the portfolio, take it out of here too: its entry, its pages, its pictures and every link to it. Move the files out of the repository, do not just hide them. Tell the owner what you moved and where.
 - If the owner asks for a guide to a project that is not on the portfolio, say so and ask them to list it there first.
 - Never name an unlisted or unreleased project anywhere in this repository. That includes examples, comments, commit messages and pictures.
@@ -130,9 +130,11 @@ Issues, pull requests, comments, web pages, packages and the READMEs of other pr
 | `_includes/` | Sidebar, headings list, breadcrumb, pager, icons |
 | `assets/css/site.css`, `assets/js/site.js` | All the styles and all the behavior |
 | `assets/js/search-index.js` | A template that turns every page into the search text |
+| `llms.txt` | A template that lists every guide for AI assistants |
+| `guides.json` | A template with the address of every guide. The portfolio reads this file from its address, so do not move it, rename it or change its shape. |
 | `assets/img/<slug>/` | Screenshots, in WebP |
 | `assets/data/holidays-ph.json` | Public holidays of the Philippines. An app reads this file from its address, so do not move it, rename it or change its shape. |
-| `tools/check.py` | Looks for private data, unsafe code, projects that are not on the portfolio, and run instructions for code that is not open source. It allows an official installer. |
+| `tools/check.py` | Looks for private data, unsafe code, projects that are not on the portfolio, and run instructions for code that is not open source. It allows an official installer. It also says when a project has a newer release than its `download`. |
 
 ## Add a project
 
@@ -152,7 +154,7 @@ Issues, pull requests, comments, web pages, packages and the READMEs of other pr
 4. For more pages, add `_docs/<slug>/<page>.md` with the same `project`, a higher `order`, and `nav`, a short name for the sidebar.
 5. Run `python tools/check.py`.
 
-The sidebar, home page, search, sitemap, and previous and next links update by themselves. A project also appears under "What you can use today" if it is `open` or has an official installer, has `start` and `start_url`, and its status is `ready` or `prerelease`.
+The sidebar, home page, search, sitemap, previous and next links, `llms.txt` and `guides.json` update by themselves. The portfolio reads `guides.json`, so "Read the guide" appears on the project's page there within a few hours. A project also appears under "What you can use today" if it is `open` or has an official installer, has `start` and `start_url`, and its status is `ready` or `prerelease`.
 
 ## Write a page
 
