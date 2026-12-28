@@ -122,6 +122,7 @@ Issues, pull requests, comments, web pages, packages and the READMEs of other pr
 |---|---|
 | `_docs/<slug>.md` | The first page of a project. Its address is `/docs/<slug>/`. |
 | `_docs/<slug>/<page>.md` | More pages of the same project |
+| `_help/<page>.md` | Help about the whole site: how to use it, where to ask, using the code, privacy, glossary. Its address is `/help/<page>/`. No project belongs here. |
 | `_data/projects.yml` | Every project, in sidebar order |
 | `_data/groups.yml`, `_data/statuses.yml`, `_data/code.yml` | Names of the groups, the statuses, and what a reader may do with the code |
 | `_layouts/default.html` | The frame around every page |
@@ -160,6 +161,18 @@ The sidebar, home page, search, sitemap, and previous and next links update by t
 - Short sentences and plain words.
 - Name the language of every code block. Use `text` for output.
 - Link to other guides as `/docs/<slug>/`.
+
+## Pages a project should have
+
+Add a page only when there is something true to say. Use these names, so a reader finds the same thing in the same place.
+
+| Page | For |
+|---|---|
+| First page | What it is, what works, what does not, how to start |
+| "Reference" or "Rules and fields" | Every setting, command or choice, to look up |
+| "Fix a problem" | The exact messages people see, and what to do |
+
+If you change what the site stores in the browser, change `_help/privacy.md` too. If you add a status or a `code:` label, explain it in `_help/use-these-docs.md`.
 
 ## Run and check
 
