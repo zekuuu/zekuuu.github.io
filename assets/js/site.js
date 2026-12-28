@@ -107,7 +107,11 @@
 
   /* Sidebar tree: open and close, and remember it. */
   nav.addEventListener('click', (e) => {
-    nav.classList.add('moves');
+    if (!nav.classList.contains('moves')) {
+      nav.classList.add('moves');
+      // Resolve the initial layout before the first branch changes height.
+      nav.getBoundingClientRect();
+    }
     const b = e.target.closest('.nav-toggle');
     if (!b) return;
     const open = b.getAttribute('aria-expanded') !== 'true';
