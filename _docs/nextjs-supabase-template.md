@@ -5,6 +5,10 @@ order: 0
 description: "A clean start for one Next.js app that uses Supabase for login, data and files. The folders and clients are ready. The login screens and your rules are left for you to write."
 ---
 
+## What you need
+
+Node.js 20.9 or newer, with npm, and a Supabase account.
+
 ## Start a project
 
 On GitHub, click **Use this template**. Your new repository starts with its own history. You can also copy it from the terminal:
@@ -51,7 +55,7 @@ Next.js 16 renamed Middleware to Proxy, which is why the file is `proxy.ts`. Do 
 
 ## Types from your database
 
-1. Install the Supabase CLI with `npm install supabase --save-dev`.
+1. Sign in with `npx supabase login`. The Supabase CLI is already installed with the template.
 2. In `package.json`, replace `YOUR_PROJECT_ID` with your project ID.
 3. Run `npm run types:supabase`. The types go to `src/types/database.types.ts`.
 
@@ -59,7 +63,7 @@ For a local Supabase, use `npm run supabase:init` and then `npm run supabase:sta
 
 ## What is not included
 
-There is no finished login flow. The pages and the callback route exist, but you connect them. `src/proxy.ts` is a placeholder too.
+There is no finished login. The pages are empty, and the ones for signed-in people are open to everyone until you add a check. [Add login](/docs/nextjs-supabase-template/add-login/) does both.
 
 ## Put it online
 
