@@ -4,7 +4,7 @@ Read this before you change a layout, a style or a script. It describes how the 
 
 The site is a standard documentation layout: a sidebar tree on the left, one page in the middle, the headings of that page on the right. What makes it this site is that it says which projects you can really use and which parts of the others do not work. Status and warnings are therefore content, not decoration.
 
-The page frame, header buttons, footer, back to top button, scroll progress bar, hover colors, tags, 404 page, Unbounded headings, sharp edges, warm paper and flat colors come from the [portfolio](https://zeankurt.vercel.app).
+The page frame, header buttons, footer, back to top button, scroll progress bar, hover colors, tags, 404 page, Unbounded headings, sharp edges, warm paper and flat colors come from the [portfolio](https://www.zeankurt.dev).
 
 ## The frame
 

@@ -8,10 +8,10 @@ Read [DESIGN.md](DESIGN.md) before you change a layout, a style or a script.
 
 ## Which projects belong here
 
-**Only projects listed on the portfolio, at https://zeankurt.vercel.app/projects.** The portfolio decides. This site never lists a project first.
+**Only projects listed on the portfolio, at https://www.zeankurt.dev/projects.** The portfolio decides. This site never lists a project first.
 
 - Before you add or edit a project, open its page on the portfolio. No page there means no guide here, even if the owner's GitHub has the code.
-- Every entry in `_data/projects.yml` needs `portfolio:`, the last part of that address. For https://zeankurt.vercel.app/lost-and-found-hub it is `lost-and-found-hub`.
+- Every entry in `_data/projects.yml` needs `portfolio:`, the last part of that address. For https://www.zeankurt.dev/lost-and-found-hub it is `lost-and-found-hub`.
 - If a project leaves the portfolio, take it out of here too: its entry, its pages, its pictures and every link to it. Move the files out of the repository, do not just hide them. Tell the owner what you moved and where.
 - If the owner asks for a guide to a project that is not on the portfolio, say so and ask them to list it there first.
 - Never name an unlisted or unreleased project anywhere in this repository. That includes examples, comments, commit messages and pictures.

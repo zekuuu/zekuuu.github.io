@@ -8,7 +8,7 @@ Every guide is a Markdown file in `_docs`. The pages about the site itself are i
 
 ## Add a project
 
-Only projects listed on [my portfolio](https://zeankurt.vercel.app/projects) go here. The steps are in [AGENTS.md](AGENTS.md#add-a-project), and this checks the rule:
+Only projects listed on [my portfolio](https://www.zeankurt.dev/projects) go here. The steps are in [AGENTS.md](AGENTS.md#add-a-project), and this checks the rule:
 
 ```bash
 python tools/check.py
