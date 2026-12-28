@@ -11,6 +11,7 @@ installer, but never its source code.
 
 It finds common mistakes, not all of them. Read the diff too.
 """
+import json
 import re
 import subprocess
 import sys
@@ -123,6 +124,12 @@ def on_github(code, repo, app):
     return []
 
 
+def newer_release(download, releases):
+    """The newest published version, when the download here is for another one. GitHub leaves out drafts for visitors."""
+    newest = releases[0]["tag_name"] if releases else None
+    return newest if newest and f"/releases/download/{newest}/" not in download else None
+
+
 def self_test():
     guide = lambda text: [("a.md", text)]
     for text in ["## Run it", "```bash\nls\n```", "npm install", "Copy `.env`", "http://localhost:3000"]:
@@ -144,6 +151,9 @@ def self_test():
     page = "<loc>https://zeankurt.vercel.app/{}</loc>".format
     assert listed_projects(page("projects/clario") + page("beavr")) == {"clario", "beavr"}
     assert not listed_projects(page("") + page("projects") + page("uses") + page("photography/events"))
+    v2 = "https://github.com/a/b/releases/download/v2/x.exe"
+    assert newer_release(v2, [{"tag_name": "v3"}, {"tag_name": "v2"}]) == "v3"
+    assert not newer_release(v2, [{"tag_name": "v2"}]) and not newer_release(v2, [])
     assert LICENSE.search("MIT No Attribution") and not LICENSE.search("All rights reserved")
     bad = {
         "a.md": ["TOKEN=" + "abcd1234efgh", "C:\\Users\\" + "maria\\x", "me@" + "school.edu.ph", "0917 " + "123 4567"],
@@ -189,6 +199,16 @@ def portfolio():
         found += [f"{slug}: {problem}" for problem in rules_for(code, entry, guides)]
         if repo and code in ("open", "view"):
             repos.append((code, repo[1], installer(code, entry)))
+        download = INSTALLER.search(entry)
+        if repo and download:
+            # A note, not a problem: the guide is rewritten after the new version is tried.
+            try:
+                with urllib.request.urlopen(f"https://api.github.com/repos/{repo[1]}/releases?per_page=1", timeout=20) as r:
+                    newest = newer_release(download[0], json.load(r))
+                if newest:
+                    print(f"Note: {slug}: {newest} is out, but the guide and the download here are for an older version")
+            except urllib.error.HTTPError:
+                print(f"Note: {slug}: GitHub did not say what the newest release is")
     with ThreadPoolExecutor(8) as pool:
         found += [p for problems in pool.map(lambda r: on_github(*r), repos) for p in problems]
     for doc in (ROOT / "_docs").rglob("*.md"):
