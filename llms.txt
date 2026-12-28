@@ -1,0 +1,27 @@
+---
+sitemap: false
+---
+# {{ site.title }}
+
+> {{ site.description }} Each guide says what works and what does not.
+
+- [Portfolio]({{ site.author.portfolio }}): who {{ site.author.name }} is, with every project
+{% for g in site.data.groups -%}
+{%- assign items = site.data.projects | where: 'group', g.id -%}
+{%- if items.size > 0 %}
+## {{ g.name }}
+
+{% for p in items -%}
+{%- assign pages = site.docs | where: 'project', p.slug | sort: 'order' -%}
+{%- for d in pages -%}
+- [{% unless forloop.first %}{{ p.name }}: {% endunless %}{{ d.title }}]({{ d.url | absolute_url }}): {{ d.description }}{% if forloop.first %} Status: {{ site.data.statuses[p.status] }}.{% endif %}
+{% endfor -%}
+{%- endfor -%}
+{%- endif -%}
+{%- endfor %}
+## Help
+
+{% assign help = site.help | sort: 'order' -%}
+{%- for h in help -%}
+- [{{ h.title }}]({{ h.url | absolute_url }}): {{ h.description }}
+{% endfor -%}
