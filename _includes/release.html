@@ -1,0 +1,36 @@
+{%- comment -%}
+The newest release of a project, read from GitHub when the site is built. Use it as: include release.html p=p
+It prints nothing. It sets release_tag, release_version, release_pre, release_page, release_file, release_url and release_mb.
+A stable version wins over a pre-release. Drafts are never used: GitHub may show them to the build, but visitors must not see them.
+A tag is text from outside, and git allows quotes and < in it. Only lowercase letters, numbers, dots and dashes pass.
+Links are made from "repo" in projects.yml, never copied from the answer, so they cannot point to another place.
+Without an answer from GitHub, the links go to the page with all releases.
+{%- endcomment -%}
+{%- assign release_tag = nil -%}{%- assign release_version = nil -%}{%- assign release_pre = false -%}{%- assign release_mb = nil -%}
+{%- assign release_page = 'https://github.com/' | append: include.p.repo | append: '/releases' -%}
+{%- assign release_url = release_page -%}
+{%- assign release_file = include.p.installer -%}
+{%- assign rel_repo = site.github.public_repositories | where: 'full_name', include.p.repo | first -%}
+{%- for rel in rel_repo.releases -%}
+  {%- if rel.draft -%}{%- continue -%}{%- endif -%}
+  {%- if rel.prerelease and release_tag -%}{%- continue -%}{%- endif -%}
+  {%- assign rel_plain = rel.tag_name | replace: '.', '-' -%}
+  {%- assign rel_safe = rel.tag_name | slugify: 'ascii' -%}
+  {%- if rel_plain == '' or rel_plain != rel_safe -%}{%- continue -%}{%- endif -%}
+  {%- assign rel_version = rel.tag_name | remove_first: 'v' -%}
+  {%- if include.p.installer -%}
+    {%- assign rel_file = include.p.installer | replace: 'VERSION', rel_version -%}
+    {%- assign rel_asset = rel.assets | where: 'name', rel_file | first -%}
+    {%- unless rel_asset -%}{%- continue -%}{%- endunless -%}
+    {%- assign release_file = rel_file -%}
+    {%- assign release_mb = rel_asset.size | divided_by: 1000000.0 | round -%}
+  {%- endif -%}
+  {%- assign release_tag = rel.tag_name -%}
+  {%- assign release_version = rel_version -%}
+  {%- assign release_pre = rel.prerelease -%}
+  {%- unless rel.prerelease -%}{%- break -%}{%- endunless -%}
+{%- endfor -%}
+{%- if release_tag -%}
+  {%- if include.p.installer -%}{%- assign release_url = release_page | append: '/download/' | append: release_tag | append: '/' | append: release_file -%}{%- endif -%}
+  {%- assign release_page = release_page | append: '/tag/' | append: release_tag -%}
+{%- endif -%}

@@ -4,8 +4,9 @@ title: "Clario"
 order: 0
 description: "Clario compares up to 10 spreadsheets in one session on your own Windows computer and lists every row that does not match. Use it to check supplier quotations against an approved request, or any list against another."
 ---
+{%- assign p = site.data.projects | where: 'slug', page.project | first -%}{%- include release.html p=p -%}
 
-> Clario 0.1.2 is a pre-release. It works on Windows only, and the setup file is not code-signed yet, so Windows shows a warning when you open it. [Installing Clario](/docs/clario/install/) explains what to click.
+> {% if release_pre %}Clario {{ release_version }} is a pre-release. {% elsif release_version %}The newest version is {{ release_version }}. {% endif %}It works on Windows only, and the setup file is not code-signed yet, so Windows shows a warning when you open it. [Installing Clario](/docs/clario/install/) explains what to click.
 
 ## What it checks
 

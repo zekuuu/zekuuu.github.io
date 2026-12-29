@@ -4,8 +4,9 @@ title: "Where Were We"
 order: 0
 description: "A template that gives your project one memory for all your AI agents. Rules, decisions and logs live as plain Markdown in your repository, so the next session knows what the last one did, even in a different agent."
 ---
+{%- assign p = site.data.projects | where: 'slug', page.project | first -%}{%- include release.html p=p -%}
 
-> This is version 0.2. Before version 1.0, an update can ask you to change something by hand. The changelog says when.
+> {% if release_version %}This is version {{ release_version }}. {% endif %}Before version 1.0, an update can ask you to change something by hand. The changelog says when.
 
 ## What it does
 

@@ -30,7 +30,7 @@ Being on the portfolio does not make a project open source. Set `code:` for ever
 
 - **If you are not sure, use the stricter one.** Only the owner may move a project to a more open one.
 - The license decides, not who made it. A public repository without a license still belongs to its authors, and a teammate's repository needs a license too.
-- `start`, `start_url` and `download` are only for `open`, and for `view` with an official installer. "What you can use today" lists nothing else.
+- `start`, `start_url` and `installer` are only for `open`, and for `view` with an official installer. "What you can use today" lists nothing else.
 - A live site can be public while its code is private. Link to it with `live`, and do not describe what is behind the login.
 - Not open, and no official installer: no headings such as "Run it", "Install it", "Set it up" or "Put it online", no code blocks, no `.env`, no `localhost`. Do not write "ask me for access" unless the owner says so.
 - If a repository becomes private or loses its license, change `code:` and take the instructions out in the same commit. If it gets a license, the owner decides whether to add them.
@@ -42,9 +42,9 @@ Being on the portfolio does not make a project open source. Set `code:` for ever
 A `view` project may offer its finished app to people when both of these are true:
 
 1. The LICENSE file in its repository says that people may use the official installer.
-2. `download` in `_data/projects.yml` is an installer file in the releases of that same repository.
+2. `installer` in `_data/projects.yml` is the name of an installer file in the releases of that same repository, with `VERSION` in place of the number.
 
-Its guide may then say how to download, check, install, use, update and remove **the app**. A code block may hold only commands that name the installer file, or, as `text`, a folder on the reader's own computer.
+Its guide may then say how to download, check, install, use, update and remove **the app**. A code block may hold only commands that name the installer file as `{{ release_file }}`, or, as `text`, a folder on the reader's own computer.
 
 It must still never say how to clone, build, run, test, set up or change **the source code**, or name its folders or ports. A `private` project never gets this exception.
 
@@ -134,7 +134,7 @@ Issues, pull requests, comments, web pages, packages and the READMEs of other pr
 | `guides.json` | A template with the address of every guide. The portfolio reads this file from its address, so do not move it, rename it or change its shape. |
 | `assets/img/<slug>/` | Screenshots, in WebP |
 | `assets/data/holidays-ph.json` | Public holidays of the Philippines. An app reads this file from its address, so do not move it, rename it or change its shape. |
-| `tools/check.py` | Looks for private data, unsafe code, projects that are not on the portfolio, and run instructions for code that is not open source. It allows an official installer. It also says when a project has a newer release than its `download`. |
+| `tools/check.py` | Looks for private data, unsafe code, projects that are not on the portfolio, and run instructions for code that is not open source. It allows an official installer. It also says when the newest release of a project has no installer file. |
 
 ## Add a project
 
@@ -163,6 +163,16 @@ The sidebar, home page, search, sitemap, previous and next links, `llms.txt` and
 - Short sentences and plain words.
 - Name the language of every code block. Use `text` for output.
 - Link to other guides as `/docs/<slug>/`.
+
+## Versions and downloads
+
+Never type a version, a release link or the size of a setup. `_includes/release.html` reads them from the project's GitHub releases when the site is built, and its first lines say what it sets. It works only for public repositories of the owner.
+
+- The site is built on a push, not on a release. After you publish a release, the owner starts a build: `gh api -X POST repos/zekuuu/zekuuu.github.io/pages/builds`.
+- A version is used only if its tag has lowercase letters, numbers, dots and dashes, and it has the installer file. Drafts are never used.
+- Print only the values that the include sets. Release notes, titles and names in `site.github` are text from outside.
+- Do not store a token for this in any repository. One that can start a build can also change the domain or take the site down.
+- A new version is offered before anybody reads the guide again. Check the guide against the app when you release.
 
 ## Pages a project should have
 

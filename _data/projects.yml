@@ -3,7 +3,8 @@
 # group: an id from groups.yml.
 # portfolio: the last part of its address, www.zeankurt.dev/<portfolio>. Every guide links to it. Required: see AGENTS.md.
 # code: open (public, with an open source license), view (public, all rights reserved) or private. Required: see AGENTS.md.
-# download: an official installer, from the releases of the same repo. Not for private.
+# installer: the file name of an official installer in the releases of the same repo, with VERSION in place of the number.
+#   The version, link and size come from GitHub when the site is built. Never type them. Not for private.
 # start, start_url: a first step for the home page. Shown while the status is ready or prerelease.
 
 - slug: "clario"
@@ -18,7 +19,7 @@
   year: 2026
   stack: ["Tauri", "React", "TypeScript", "FastAPI", "SQLite"]
   repo: "zekuuu/clario"
-  download: "https://github.com/zekuuu/clario/releases/download/v0.1.2/Clario_0.1.2_x64-setup.exe"
+  installer: "Clario_VERSION_x64-setup.exe"
   download_label: "Download for Windows"
 
 - slug: "zen-bot"

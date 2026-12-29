@@ -69,20 +69,23 @@ INSTALL = re.compile(r"(?im)^#+ .*\b(install|installing)\b")
 BLOCK = re.compile(r"(?m)^\s*(```|~~~)")
 FENCE = re.compile(r"(?ms)^```(\w*)\n(.*?)^```[ \t]*$")
 OWN_FOLDER = re.compile(r"(%\w+%|~)[\\/][^&|;<>`]*")
-INSTALLER = re.compile(r'(?im)^  download: "https://github\.com/([\w.-]+/[\w.-]+)/releases/download/[\w.-]+/([\w.-]+\.(?:exe|msi|msix|dmg|pkg|appimage|deb|rpm|apk))"$')
+INSTALLER = re.compile(r'(?m)^  installer: "([\w.-]*VERSION[\w.-]*\.(?:exe|msi|msix|dmg|pkg|appimage|deb|rpm|apk))"$')
+# _includes/release.html makes this name, and every release link, from the project's own "repo".
+RELEASE_FILE = "{{ release_file }}"
+TYPED_RELEASE = re.compile(r"/releases/(download|tag|latest)/")
 
 
 def installer(code, entry):
-    """The file name of a "view" project's official installer, from the releases of its own repository."""
+    """The file name of a "view" project's official installer. It is always looked up in the releases of its own repository."""
     file, repo = INSTALLER.search(entry), re.search(r'(?m)^  repo: "([^"]+)"', entry)
-    return file[2] if code == "view" and file and repo and file[1].lower() == repo[1].lower() else None
+    return file[1] if code == "view" and file and repo else None
 
 
-def without_app_blocks(text, app):
+def without_app_blocks(text):
     """The guide without the code blocks an installer guide may have: every line names the installer, or a folder of the reader."""
     def keep(block):
         lines = [line.strip() for line in block[2].splitlines() if line.strip()]
-        fine = all(OWN_FOLDER.fullmatch(line) for line in lines) if block[1] == "text" else all(app in line and not re.search(r"[&|;]", line) for line in lines)
+        fine = all(OWN_FOLDER.fullmatch(line) for line in lines) if block[1] == "text" else all(RELEASE_FILE in line and not re.search(r"[&|;]", line) for line in lines)
         # Commands stay in the text, so SOURCE still reads them. Only the fence itself goes.
         return "\n" + block[2] if fine else block[0]
     return FENCE.sub(keep, text)
@@ -92,12 +95,14 @@ def rules_for(code, entry, guides):
     """What is wrong with an entry and its guides, given what a reader may do with the code."""
     if code not in ("open", "view", "private"):
         return ["code: must be open, view or private"]
+    typed = ["download: is typed by hand. Use installer"] if re.search(r"(?m)^  download: ", entry) else []
+    typed += [f"{name}:{text.count(chr(10), 0, m.start()) + 1}: a release link typed by hand. Use _includes/release.html" for name, text in guides for m in TYPED_RELEASE.finditer(text)]
     if code == "open":
-        return []
+        return typed
     app = installer(code, entry)
-    found = [] if app else [f"{key}: is only for open source, or an official installer from the project's own releases" for key in ("start", "start_url", "download") if re.search(rf"(?m)^  {key}: ", entry)]
+    found = typed if app else typed + [f"{key}: is only for open source, or an official installer from the project's own releases" for key in ("start", "start_url", "installer") if re.search(rf"(?m)^  {key}: ", entry)]
     for name, text in guides:
-        text = without_app_blocks(text, app) if app else text
+        text = without_app_blocks(text) if app else text
         for pattern in (SOURCE, BLOCK) if app else (SOURCE, BLOCK, INSTALL):
             found += [f"{name}:{text.count(chr(10), 0, m.start()) + 1}: says how to run code that is not open source" for m in pattern.finditer(text)]
     if code == "private":
@@ -124,10 +129,13 @@ def on_github(code, repo, app):
     return []
 
 
-def newer_release(download, releases):
-    """The newest published version, when the download here is for another one. GitHub leaves out drafts for visitors."""
-    newest = releases[0]["tag_name"] if releases else None
-    return newest if newest and f"/releases/download/{newest}/" not in download else None
+def without_installer(file, releases):
+    """The newest version, when it has no installer with the expected name. The site then offers an older one. GitHub leaves out drafts for visitors."""
+    if not releases:
+        return "no release"
+    newest = next((r for r in releases if not r["prerelease"]), releases[0])
+    wanted = file.replace("VERSION", newest["tag_name"].replace("v", "", 1))
+    return None if wanted in [a["name"] for a in newest["assets"]] else newest["tag_name"]
 
 
 def self_test():
@@ -137,14 +145,15 @@ def self_test():
         assert not rules_for("open", "", guide(text))
     assert rules_for("view", '  download: "x"', []) and rules_for("private", '  repo: "a/b"', []) and rules_for("", "", [])
     assert rules_for("private", "", guide("https://github.com/a/b"))
-    app = '  repo: "a/b"\n  start: "x"\n  start_url: "/docs/a/"\n  download: "https://github.com/a/b/releases/download/v1/App-setup.exe"\n'
-    for text in ["## Install it", "```bat\nApp-setup.exe /S\n```", "```text\n%LOCALAPPDATA%\\App\\data\n```"]:
+    app = '  repo: "a/b"\n  start: "x"\n  start_url: "/docs/a/"\n  installer: "App_VERSION-setup.exe"\n'
+    exe = RELEASE_FILE
+    for text in ["## Install it", f"```bat\n{exe} /S\n```", "```text\n%LOCALAPPDATA%\\App\\data\n```"]:
         assert not rules_for("view", app, guide(text)), f"false alarm: {text}"
         assert rules_for("view", '  repo: "a/b"', guide(text)) and rules_for("private", "", guide(text)), f"missed: {text}"
     for text in ["## Run it", "## Set it up", "## Build it", "Install it from source", "git clone https://github.com/a/b", "npm install", "python -m venv", "cargo build", "Copy `.env`", "http://127.0.0.1:80",
-                 "```bat\ncd app\n```", "```bat\nApp-setup.exe /S\nstart-dev.ps1\n```", "```bat\nApp-setup.exe && npm install\n```", "```bat\nApp-setup.exe; make\n```", "```text\nmake all\n```", "```text\n%APP%\\x & make\n```", "```bat\nApp-setup.exe"]:
+                 "```bat\ncd app\n```", "```bat\nother.exe /S\n```", "[x](https://github.com/a/b/releases/download/v1/x.exe)", f"```bat\n{exe} /S\nstart-dev.ps1\n```", f"```bat\n{exe} && npm install\n```", f"```bat\n{exe}; make\n```", "```text\nmake all\n```", "```text\n%APP%\\x & make\n```", f"```bat\n{exe}"]:
         assert rules_for("view", app, guide(text)), f"missed for an installer: {text}"
-    for wrong in [app.replace("com/a/b/rel", "com/c/d/rel"), app.replace("github.com", "example.com"), app.replace(".exe", ".zip"), app.replace('  repo: "a/b"\n', "")]:
+    for wrong in [app.replace("VERSION", "1.0"), app.replace("App_", "https://example.com/App_"), app.replace(".exe", ".zip"), app.replace('  repo: "a/b"\n', "")]:
         assert len(rules_for("view", wrong, guide("## Install it"))) == 4, f"missed: {wrong}"
     assert len(rules_for("private", app, [])) == 4
     assert not rules_for("view", '  repo: "a/b"', guide("## How it works\n\nThe game runs in rounds. See https://github.com/a/b"))
@@ -152,9 +161,11 @@ def self_test():
     assert listed_projects(page("projects/clario") + page("beavr")) == {"clario", "beavr"}
     assert listed_projects("<loc>https://zeankurt.vercel.app/beavr</loc>") == {"beavr"} and not listed_projects("<loc>https://example.com/beavr</loc>")
     assert not listed_projects(page("") + page("projects") + page("uses") + page("photography/events"))
-    v2 = "https://github.com/a/b/releases/download/v2/x.exe"
-    assert newer_release(v2, [{"tag_name": "v3"}, {"tag_name": "v2"}]) == "v3"
-    assert not newer_release(v2, [{"tag_name": "v2"}]) and not newer_release(v2, [])
+    assert rules_for("open", '  download: "x"', []) and rules_for("open", "", guide("https://github.com/a/b/releases/tag/v1"))
+    release = lambda tag, pre, *files: {"tag_name": tag, "prerelease": pre, "assets": [{"name": f} for f in files]}
+    v2, v3 = release("v2", False, "x_2.exe"), release("v3", True)
+    assert without_installer("x_VERSION.exe", [v3]) == "v3" and without_installer("x_VERSION.exe", [])
+    assert not without_installer("x_VERSION.exe", [v2]) and not without_installer("x_VERSION.exe", [v3, v2])
     assert LICENSE.search("MIT No Attribution") and not LICENSE.search("All rights reserved")
     bad = {
         "a.md": ["TOKEN=" + "abcd1234efgh", "C:\\Users\\" + "maria\\x", "me@" + "school.edu.ph", "0917 " + "123 4567"],
@@ -200,14 +211,13 @@ def portfolio():
         found += [f"{slug}: {problem}" for problem in rules_for(code, entry, guides)]
         if repo and code in ("open", "view"):
             repos.append((code, repo[1], installer(code, entry)))
-        download = INSTALLER.search(entry)
-        if repo and download:
-            # A note, not a problem: the guide is rewritten after the new version is tried.
+        file = INSTALLER.search(entry)
+        if repo and file:
             try:
-                with urllib.request.urlopen(f"https://api.github.com/repos/{repo[1]}/releases?per_page=1", timeout=20) as r:
-                    newest = newer_release(download[0], json.load(r))
-                if newest:
-                    print(f"Note: {slug}: {newest} is out, but the guide and the download here are for an older version")
+                with urllib.request.urlopen(f"https://api.github.com/repos/{repo[1]}/releases?per_page=30", timeout=20) as r:
+                    missing = without_installer(file[1], json.load(r))
+                if missing:
+                    print(f"Note: {slug}: {missing} has no {file[1]}, so the site offers an older version or only the release page")
             except urllib.error.HTTPError:
                 print(f"Note: {slug}: GitHub did not say what the newest release is")
     with ThreadPoolExecutor(8) as pool:
