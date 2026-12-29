@@ -13,7 +13,7 @@
   start_url: "/docs/clario/install/"
   name: "Clario"
   group: "products"
-  line: "Checks one spreadsheet against another and gives you a PDF of every difference."
+  line: "Checks your spreadsheets against each other and gives you a PDF of every difference."
   status: "prerelease"
   year: 2026
   stack: ["Tauri", "React", "TypeScript", "FastAPI", "SQLite"]
