@@ -38,4 +38,4 @@ The PDF uses the results you already have. It does not run the check again, so r
 
 ## Open or share the PDF
 
-After you make it, the **Export report** page can open the file or its folder. A report shows file names and values from both spreadsheets, so check who will read it before you send it.
+After you make it, the **Export report** page can open the file or its folder. A report shows file names and values from your spreadsheets, so check who will read it before you send it.
