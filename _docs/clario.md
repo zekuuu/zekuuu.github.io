@@ -2,7 +2,7 @@
 project: clario
 title: "Clario"
 order: 0
-description: "Clario compares two spreadsheets on your own Windows computer and lists every row that does not match. Use it to check a supplier quotation against an approved request, or any list against another."
+description: "Clario compares up to 10 spreadsheets in one session on your own Windows computer and lists every row that does not match. Use it to check supplier quotations against an approved request, or any list against another."
 ---
 
 > Clario 0.1.2 is a pre-release. It works on Windows only, and the setup file is not code-signed yet, so Windows shows a warning when you open it. [Installing Clario](/docs/clario/install/) explains what to click.
@@ -13,16 +13,16 @@ You decide what "the same" means by adding rules. There are four kinds.
 
 | Rule | What it finds |
 |---|---|
-| Compare values | A description, quantity, unit or price that differs between the two files |
+| Compare values | A description, quantity, unit or price that differs between two files |
 | Formula check | A total that is not what the numbers beside it make |
 | Required field | A blank cell in a column that must be filled |
 | Duplicate check | The same item listed twice |
 
 ## How a check goes
 
-1. **Upload files.** Pick the two spreadsheets. Clario works on a copy and never changes your originals.
+1. **Upload files.** Pick up to 10 spreadsheets. Clario works on a copy and never changes your originals.
 2. **Row setup.** Confirm which row holds the column names and where the data starts.
-3. **Comparison builder.** Say which columns go together and add your rules.
+3. **Comparison builder.** Say which columns go together and add your rules. Each comparison rule checks one file against another, so with three or more files, add a rule for every pair you want checked.
 4. **Validation results.** Read the differences, each with its file, sheet, row and column.
 5. **Export report.** Save a PDF with the summary and every difference.
 
