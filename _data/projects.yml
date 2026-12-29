@@ -15,7 +15,7 @@
   name: "Clario"
   group: "products"
   line: "Checks your spreadsheets against each other and gives you a PDF of every difference."
-  status: "prerelease"
+  status: "ready"
   year: 2026
   stack: ["Tauri", "React", "TypeScript", "FastAPI", "SQLite"]
   repo: "zekuuu/clario"
