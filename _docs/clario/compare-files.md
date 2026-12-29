@@ -1,16 +1,16 @@
 ---
 project: clario
-title: "Compare two spreadsheets"
-nav: "Compare two files"
+title: "Compare spreadsheets"
+nav: "Compare files"
 order: 2
-description: "One full comparison, from two files to a PDF, with the choices that matter at each step."
+description: "One full comparison, from your files to a PDF, with the choices that matter at each step."
 ---
 
 The example here is an approved request checked against a supplier's quotation. Any two lists that share an item name or an item number work the same way.
 
 ## 1. Add your files
 
-Click **Start validation** on the first page, then choose your files. If one workbook has two useful sheets, you can add it as two sources.
+Click **Start validation** on the first page, then choose your files, up to 10 in one session. If one workbook has two useful sheets, you can add it as two sources.
 
 ## 2. Confirm the rows
 
@@ -18,7 +18,7 @@ Clario guesses which row has the column names and where the items begin. Look at
 
 - If the guess is wrong, choose the correct row in the preview and set it as the header.
 - Untick rows that are not items, such as subtotals and signatures.
-- When both sources say **Confirmed**, continue.
+- When every source says **Confirmed**, continue.
 
 <figure>
   <img src="/assets/img/clario/row-setup.webp" width="1600" height="833" alt="The row setup page. The header row is marked in blue and the first data row in yellow.">
@@ -27,7 +27,7 @@ Clario guesses which row has the column names and where the items begin. Look at
 
 ## 3. Match the columns
 
-In the **Comparison builder**, name each field you want to check and point it at its column in both files. The column letter is what counts, so it does not matter if one file says "Qty" and the other "Quantity".
+In the **Comparison builder**, name each field you want to check and point it at its column in each file. The column letter is what counts, so it does not matter if one file says "Qty" and the other "Quantity".
 
 ## 4. Add rules
 
