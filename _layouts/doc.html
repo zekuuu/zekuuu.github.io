@@ -13,6 +13,9 @@ layout: default
       {%- if page.url == root %}
       <dl class="facts">
         <div><dt class="label">Status</dt><dd>{% include badge.html p=p %}</dd></div>
+        {%- if p.repo and p.code != 'private' %}{% include release.html p=p %}{% if release_version %}
+        <div><dt class="label">Version</dt><dd><a href="{{ release_page }}" target="_blank" rel="noopener noreferrer">{{ release_version }}</a></dd></div>
+        {%- endif %}{% endif %}
         {%- if p.team %}
         <div><dt class="label">My role</dt><dd>{{ p.role }}</dd></div>
         {%- endif %}

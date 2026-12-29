@@ -62,7 +62,7 @@ The tree has three levels. It is built from `_data/groups.yml`, `_data/projects.
 1. **Breadcrumb**: Docs / Group / Project / Page, or Docs / Help / Page. The last item is not a link.
 2. **Title**: the only `h1`, from the front matter.
 3. **Lead**: the `description`, one or two sentences.
-4. **Facts and buttons**: status, year, what a reader may do with the code, stack, download and code. Below them, one sentence if the code is not open source. All of it comes from `code:` in `projects.yml`, so do not write it in a guide. The role appears only on team projects. Only on the first page of a project.
+4. **Facts and buttons**: status, version, year, what a reader may do with the code, stack, download and code. Below them, one sentence if the code is not open source. All of it comes from `code:` in `projects.yml`, so do not write it in a guide. The version comes from the newest GitHub release, links to it, and appears only if there is one. The role appears only on team projects. Only on the first page of a project.
 5. **On this page**: folded, under 1280px only.
 6. **Text**: starts at `##`. Never use `#` in a page.
 7. **Previous and next**: follows the order of the sidebar and crosses from one project to the next.
