@@ -31,7 +31,7 @@ The [step by step guide](/docs/clario/compare-files/) walks through one comparis
 
 <figure>
   <img src="/assets/img/clario/validation-results.webp" width="1600" height="900" alt="The results page in Clario. It counts 25 discrepancies and lists each one with its rule, severity, rows and both values. The words that differ are marked in yellow.">
-  <figcaption>Results for two made-up files. Each line shows the expected and the actual value, with the difference in yellow.</figcaption>
+  <figcaption>Clario found 25 discrepancies across 45 rows in two fictional spreadsheets. Each line shows the expected and actual values, with the difference in yellow.</figcaption>
 </figure>
 
 ## Which files work

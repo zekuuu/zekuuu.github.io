@@ -94,4 +94,6 @@ What changed is in the [changelog](https://github.com/zekuuu/where-were-we/blob/
 
 ## Use the template freely
 
-The license is MIT No Attribution. Use it for anything, public or private, with no credit needed. Setup takes this license out, and your project gets its own.
+You can reuse the template in public or private projects under MIT No Attribution (MIT-0). Credit is optional. Setup removes the template license so you can choose a license for your project.
+
+The logo, showcase videos and other files in `template-assets/` have separate [terms and credits](https://github.com/zekuuu/where-were-we/blob/main/template-assets/NOTICE.md). Setup leaves those files out of your project.

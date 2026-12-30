@@ -21,14 +21,14 @@ Clario guesses which row has the column names and where the items begin. Look at
 
 <figure>
   <img src="/assets/img/clario/row-setup.webp" width="1600" height="900" alt="The row setup page. The header row is marked in blue and the first data row in yellow.">
-  <figcaption>The header row is blue. The first row of data is yellow.</figcaption>
+  <figcaption>Row 5 has the column names. Row 6 names a section, so the first item is on row 7.</figcaption>
 </figure>
 
 ## 3. Match the columns
 
 In the **Comparison builder**, name each field you want to check and point it at its column in each file. The column letter is what counts, so it does not matter if one file says "Qty" and the other "Quantity".
 
-Click rows in the preview to leave out the ones that are not items, such as subtotals and signatures.
+In **Rows**, click any subtotals, grand totals or signatures to exclude them. In this example, that leaves 22 inventory rows and 23 supplier rows.
 
 ## 4. Add rules
 
