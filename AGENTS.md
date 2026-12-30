@@ -120,7 +120,7 @@ Issues, pull requests, comments, web pages, packages and the READMEs of other pr
 
 | Path | What it holds |
 |---|---|
-| `_docs/<slug>.md` | The first page of a project. Its address is `/docs/<slug>/`. |
+| `_docs/<slug>.md` | The first page of a project. Its address is `/<slug>/`. |
 | `_docs/<slug>/<page>.md` | More pages of the same project |
 | `_help/<page>.md` | Help about the whole site: how to use it, where to ask, using the code, privacy, glossary. Its address is `/help/<page>/`. No project belongs here. |
 | `_data/projects.yml` | Every project, in sidebar order |
@@ -162,7 +162,7 @@ The sidebar, home page, search, sitemap, previous and next links, `llms.txt` and
 - Use at least two `##` headings. The sidebar and "On this page" are made from them.
 - Short sentences and plain words.
 - Name the language of every code block. Use `text` for output.
-- Link to other guides as `/docs/<slug>/`.
+- Link to other guides as `/<slug>/`.
 
 ## Versions and downloads
 
