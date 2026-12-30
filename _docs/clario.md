@@ -24,14 +24,14 @@ You decide what "the same" means by adding rules. There are four kinds.
 1. **Upload files.** Pick up to 10 spreadsheets. Clario works on a copy and never changes your originals.
 2. **Row setup.** Confirm which row holds the column names and where the data starts.
 3. **Comparison builder.** Say which columns go together and add your rules. Each comparison rule checks one file against another, so with three or more files, add a rule for every pair you want checked.
-4. **Validation results.** Read the differences, each with its file, sheet, row and column.
+4. **Validation results.** Read the discrepancies. Each one shows both values with the different words marked, and the row in each file.
 5. **Export report.** Save a PDF with the summary and every difference.
 
 The [step by step guide](/docs/clario/compare-files/) walks through one comparison.
 
 <figure>
-  <img src="/assets/img/clario/validation-results.webp" width="1600" height="833" alt="The results page in Clario. It counts 24 discrepancies and lists each one with its rule, severity, location and both values.">
-  <figcaption>Results for two made-up files. Each line says where the value was expected and what was found.</figcaption>
+  <img src="/assets/img/clario/validation-results.webp" width="1600" height="900" alt="The results page in Clario. It counts 25 discrepancies and lists each one with its rule, severity, rows and both values. The words that differ are marked in yellow.">
+  <figcaption>Results for two made-up files. Each line shows the expected and the actual value, with the difference in yellow.</figcaption>
 </figure>
 
 ## Which files work
@@ -50,4 +50,4 @@ If a sheet has formulas, open it in Excel, let it calculate, and save it before 
 
 ## Where your data stays
 
-Your spreadsheets are read and stored on your computer. Clario goes online only to look for updates, and checking at startup is off until you turn it on. [Updates and your data](/docs/clario/updates-and-data/) has the folder and what uninstalling keeps.
+Your spreadsheets are read and stored on your computer. Clario goes online only to look for new versions and download them, and you can turn that off. [Updates and your data](/docs/clario/updates-and-data/) has the folder and what uninstalling keeps.

@@ -10,12 +10,12 @@ description: "What each rule, field type and strictness setting does in Clario, 
 
 | Rule | You choose | It reports |
 |---|---|---|
-| Compare two fields | The trusted field, the field to check, how rows are paired and how strict it is | Different values, and rows that have no partner in the other file |
+| Compare two fields | The expected value you trust, the actual value to check, how rows are matched and how closely values must match | Different values, and rows that have no partner in the other file |
 | Formula check | Two fields, an operation and the result field, all from one source | A result that is not what the two values make. It can add, subtract, multiply or divide. |
 | Required field check | One field | Rows where it is blank |
 | Duplicate check | One field | Every row whose value appears more than once |
 
-You can turn a rule off without deleting it. A rule that is off is saved but skipped.
+To turn a rule off without deleting it, untick **Enabled**. A rule that is off is saved but skipped.
 
 ## Field types
 
@@ -26,8 +26,8 @@ The type decides how Clario reads a column.
 | Text | Repeated spaces and line breaks become one space. Capitals are ignored unless you turn off **Ignore case**. |
 | Number, Currency | As a number. See the formats below. |
 | Date | As text. `2026-01-05` and `Jan 5, 2026` are different. |
-| Boolean | `true`, `yes`, `y`, `1` and `checked` are true. Any other text is false. |
-| Raw value | Exactly as it is in the file |
+| Yes or no | `true`, `yes`, `y`, `1` and `checked` are true. Any other text is false. |
+| As written | Exactly as it is in the file |
 
 ## Numbers it can read
 
@@ -48,12 +48,12 @@ The type decides how Clario reads a column.
 | Setting | What passes |
 |---|---|
 | Exact | Only the same value |
-| Exact text, ignore case | The same text, with any capitals or extra spaces |
-| Similar text | The same letters and numbers, with any capitals, spaces or punctuation |
-| Numeric tolerance | Numbers within the gap you type |
-| Currency tolerance | Amounts within the gap you type |
+| Same text, ignore capital letters | The same text, with any capitals or extra spaces |
+| Similar text (ignore spacing and punctuation) | The same letters and numbers, with any capitals, spaces or punctuation |
+| Allow a small number difference | Numbers within the gap you type |
+| Allow a small amount difference | Amounts within the gap you type |
 
-A tolerance rule needs a gap. When Clario suggests rules, it uses 0.01 for currency fields.
+For the last two, type the gap. If you leave it empty, no difference is allowed. When Clario suggests rules, it uses 0.01 for currency fields.
 
 ## Severity
 
@@ -62,6 +62,7 @@ You set each rule to high, medium or low. It changes the order and the filter in
 ## Cases that can surprise you
 
 - **Rows are paired in order.** This is the default of a new rule. If one file has an extra row, every row after it is compared with the wrong one. Pair by item number when both files have one.
+- **By multiple fields.** You can choose only one matching field for each file, so it works like matching by one column.
 - **An item number appears twice.** The first one is paired with the first one in the other file, the second with the second.
 - **Two blank cells in a duplicate check.** They count as the same value and are reported. Leave out rows where the field is blank.
-- **A formula without rounding.** 3 divided by 7 has many decimals. Use a tolerance for results that were rounded in the sheet.
+- **A formula without rounding.** 3 divided by 7 has many decimals. Allow a small difference for results that were rounded in the sheet.

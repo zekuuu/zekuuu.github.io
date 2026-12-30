@@ -6,7 +6,7 @@ description: "A template that gives your project one memory for all your AI agen
 ---
 {%- assign p = site.data.projects | where: 'slug', page.project | first -%}{%- include release.html p=p -%}
 
-> {% if release_version %}This is version {{ release_version }}. {% endif %}Before version 1.0, an update can ask you to change something by hand. The changelog says when.
+> {% if release_version %}This is version {{ release_version }}. {% endif %}The folders, the commands and the format of the logs stay the same until version 2.0.
 
 ## What it does
 
@@ -14,6 +14,7 @@ An AI agent keeps its own notes, and another agent cannot read them. This templa
 
 - **Ask where you left off.** One command shows the last requests, the latest decisions and what is still open.
 - **Ask why a file is the way it is.** Another command shows the decisions and requests behind it.
+- **Follow the links.** Decisions, logs and pages link to each other. A search shows the pages about a subject and what each one is linked with.
 - **Find old pages.** A check lists pages that are older than the files they describe, missing logs and broken links.
 
 It is Markdown and one script. Nothing runs in the background, there is no database, and the script sends nothing over the internet. You can read the pages in [Obsidian](https://obsidian.md), on GitHub or in any text editor.
@@ -22,7 +23,7 @@ It is Markdown and one script. Nothing runs in the background, there is no datab
 
 - [Git](https://git-scm.com)
 - [Node.js](https://nodejs.org) 20 or newer
-- An AI agent that can run commands, such as Claude Code, Codex or Cursor
+- An AI agent that can run commands, such as Claude Code, Codex or Grok Build, which was called Cursor
 
 Obsidian is optional.
 
@@ -34,8 +35,7 @@ Obsidian is optional.
 Open your project in your agent, new or existing, and paste this:
 
 ```text
-Set up https://github.com/zekuuu/where-were-we here by following its SETUP.md,
-and keep my files.
+Set up https://github.com/zekuuu/where-were-we here. Follow its SETUP.md, keep my files.
 ```
 
 1. Your agent gets the template and reads the files you already have. It asks what the project is if it cannot tell.
@@ -67,7 +67,7 @@ You can also run [the commands](/docs/where-were-we/reference/#commands) yoursel
 |---|---|---|
 | Claude Code | By itself | Yes |
 | GitHub Copilot | By itself | No |
-| Codex, Cursor, Windsurf and others that read `AGENTS.md` | By itself | No |
+| Codex, Grok Build (was Cursor), Devin Desktop (was Windsurf) and others that read `AGENTS.md` | By itself | No |
 | Gemini CLI | After [one setting](https://geminicli.com/docs/cli/gemini-md/) | No |
 | Any other agent that can open your files | Say "Read AGENTS.md first" | No |
 

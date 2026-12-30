@@ -40,6 +40,7 @@ On this page, `kb` is short for `node` and [the path of the tool](/docs/where-we
 | "every change is in a changelog" | Add the row that `kb log` printed to the top of the table in `08-Logs/Changelog.md` |
 | "AGENTS.md and CLAUDE.md match" | Edit `AGENTS.md`, then run `kb sync-agents` |
 | "old session logs are unchanged" | Put the old log back, and write the correction in a new one |
+| "Links" is empty | Run `kb link` |
 | "issue counts are current", "counted facts are current" | Run `kb refresh` |
 | "choose one Status" | The log or decision still has all the choices. Keep one. |
 | "that date is a Tuesday", "is in the future" | The time was made up. Use the one from `kb now`. |
@@ -49,7 +50,7 @@ On this page, `kb` is short for `node` and [the path of the tool](/docs/where-we
 > If a secret file was pushed, replace the key first, at the service it belongs to. Taking the file out of the project does not help, because the history keeps it.
 {: .warning}
 
-A line that begins with NOTE is not a failure. It lists pages that are still empty, or older than the work.
+A line that begins with NOTE is not a failure. It lists pages that are still empty, older than the work, or not linked with any other page.
 
 ## A command does not do what you expect
 

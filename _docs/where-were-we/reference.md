@@ -20,13 +20,16 @@ On this page, `kb` is short for `node` and that path.
 |---|---|
 | `kb where` | Shows the last three requests, the latest decisions, open items and old pages |
 | `kb why path` | Shows the decisions and requests behind a file or folder |
+| `kb find words` | Searches the pages and shows what each result is linked with |
+| `kb links page` | Shows what a page links to, and what links back to it |
+| `kb link` | Links new session logs to their decisions and pages. `kb link old` adds links to older logs. |
 | `kb now` | Prints the real date and time, for logs |
 | `kb log short-topic` | Makes a new session log |
 | `kb adr Short title` | Makes the next decision record |
 | `kb adrs` | Rebuilds the list of decisions |
 | `kb facts` | Counts the facts again |
 | `kb issues` | Counts the open items again |
-| `kb refresh` | Runs the three above together |
+| `kb refresh` | Runs `adrs`, `facts`, `issues` and `link` together |
 | `kb sync-agents` | Copies `AGENTS.md` over `CLAUDE.md` |
 | `kb check` | Checks everything and changes nothing |
 | `kb version` | Shows the template version your project came from |

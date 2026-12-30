@@ -18,9 +18,25 @@ It holds your sessions, the working copies of your files, the PDFs and the logs.
 
 ## Update Clario
 
-Open **Settings & updates** in the sidebar and check for a new version. Two options are off until you turn them on: checking at startup, and including preview releases.
+Clario updates itself. It looks for a new version when it opens and every 6 hours while it is open, downloads it in the background and checks its signature. An update keeps your folder, shortcuts and sessions.
 
-Nothing downloads or installs by itself. Clario checks the signature of an update before it installs it, and an update keeps your folder, shortcuts and sessions.
+| When the update is ready | What happens |
+|---|---|
+| You are on the first page, and installed it for **Only me** | Clario restarts by itself after 30 seconds. Click **Later** to wait until the next start. |
+| You are working on something | It waits until you click **Restart now** |
+| You installed it for **All Windows users** | It waits for your click, then Windows asks for permission |
+
+The restart usually takes about a minute, and Clario then says whether the update worked. If the setup fails, Clario goes back to the version you had.
+
+> **Restart now** loses fields and rules that you have not run yet. Run the check first. Saved sessions and reports are kept.
+{: .warning}
+
+The choices are in **Settings & updates**, in the sidebar:
+
+- **Update automatically** is on. Turn it off to stop the checks and downloads. **Check now** still works.
+- **Get early versions** is off. Turn it on to be offered test versions that are not final.
+
+Versions 0.1.1 and 0.1.2 do not update by themselves. Open **Settings & updates** there and check for updates. That one time, the setup window opens.
 
 ## Coming from an early version
 

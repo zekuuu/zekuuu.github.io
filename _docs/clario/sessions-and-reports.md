@@ -7,7 +7,7 @@ description: "Open earlier work again, rename or delete it, change its files, an
 
 ## What a session is
 
-A session is one check: its files, row setup, fields, rules and latest results. Clario makes it when you continue from the upload page. If you do not type a name, it uses the name of the first file and the date.
+A session is one check: its files, row setup, fields, rules and latest results. Clario makes it when you continue from the upload page. Every session needs a name. Clario suggests one from the first file, and you can change it.
 
 ## Open, rename or delete one
 
@@ -21,7 +21,7 @@ The sidebar lists your sessions and has a search. The first page shows the lates
 
 ## Change its files
 
-Open the session and go to **Upload files**. You can add files, up to 10 in one session, or remove one. Removing a file also removes the rules that use it. Then run the check again to update the results.
+Open the session and go to **Upload files**. You can add files, up to 10 in one session, or remove one. Removing a file also removes the rules that use it. Then click **Re-run validation** to update the results.
 
 If the spreadsheet itself changed, add the new copy. Clario keeps the copy it made when you added the file, so it does not see later changes.
 
