@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/dalisay/run-it/
 project: dalisay
 title: "Run Dalisay"
 nav: "Run it"
@@ -74,6 +75,6 @@ The sample data has an admin, an instructor and a student. Their emails and pass
 | "error in view vw_master_schedule" | The database is SQLite. Use MySQL or MariaDB and start with an empty database. |
 | The login page loads but signing in fails | Check the address in `app/.env.local`, then restart the screens |
 | A CORS message in the browser console | The screens are not at `http://localhost:3000` |
-| "Failed to submit room request" | A part of the database is missing. See [what does not work](/docs/dalisay/#what-does-not-work). |
+| "Failed to submit room request" | A part of the database is missing. See [what does not work](/dalisay/#what-does-not-work). |
 
 The commands in the main folder do not work, because its file is named `packages.json` and npm looks for `package.json`. Start the two parts by themselves, as above.

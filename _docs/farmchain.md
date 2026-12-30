@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/farmchain/
 project: farmchain
 title: "FarmChain"
 order: 0

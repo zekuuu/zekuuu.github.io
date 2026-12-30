@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/nextjs-supabase-template/reference/
 project: nextjs-supabase-template
 title: "Commands, settings and files"
 nav: "Reference"

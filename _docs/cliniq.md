@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/cliniq/
 project: cliniq
 title: "CLINIQ"
 order: 0

@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/dalisay/
 project: dalisay
 title: "Dalisay"
 order: 0
@@ -32,6 +33,6 @@ People sign in with email and password and get a Sanctum token. Every address on
 - **Forgot password.** It does not send an email. An admin can set a new password.
 - **Departments, courses and sections.** The API can manage them, but there are no screens for it.
 
-Everything else in the table above answered when it was tried with the sample data. [Run it](/docs/dalisay/run-it/) has the steps.
+Everything else in the table above answered when it was tried with the sample data. [Run it](/dalisay/run-it/) has the steps.
 
 The [system documentation](https://github.com/kurtmccarver/Automated-Faculty-Load-Room-Scheduler/blob/main/SYSTEM_DOCUMENTATION.md) covers each table, route and flow.

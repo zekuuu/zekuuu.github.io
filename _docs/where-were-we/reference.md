@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/where-were-we/reference/
 project: where-were-we
 title: "Commands, folders and settings"
 nav: "Reference"

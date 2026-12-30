@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/clario/
 project: clario
 title: "Clario"
 order: 0
@@ -6,7 +7,7 @@ description: "Clario compares up to 10 spreadsheets in one session on your own W
 ---
 {%- assign p = site.data.projects | where: 'slug', page.project | first -%}{%- include release.html p=p -%}
 
-> {% if release_pre %}Clario {{ release_version }} is a pre-release. {% elsif release_version %}The newest version is {{ release_version }}. {% endif %}It works on Windows only, and the setup file is not code-signed yet, so Windows shows a warning when you open it. [Installing Clario](/docs/clario/install/) explains what to click.
+> {% if release_pre %}Clario {{ release_version }} is a pre-release. {% elsif release_version %}The newest version is {{ release_version }}. {% endif %}It works on Windows only, and the setup file is not code-signed yet, so Windows shows a warning when you open it. [Installing Clario](/clario/install/) explains what to click.
 
 ## What it checks
 
@@ -27,7 +28,7 @@ You decide what "the same" means by adding rules. There are four kinds.
 4. **Validation results.** Read the discrepancies. Each one shows both values with the different words marked, and the row in each file.
 5. **Export report.** Save a PDF with the summary and every difference.
 
-The [step by step guide](/docs/clario/compare-files/) walks through one comparison.
+The [step by step guide](/clario/compare-files/) walks through one comparison.
 
 <figure>
   <img src="/assets/img/clario/validation-results.webp" width="1600" height="900" alt="The results page in Clario. It counts 25 discrepancies and lists each one with its rule, severity, rows and both values. The words that differ are marked in yellow.">
@@ -50,4 +51,4 @@ If a sheet has formulas, open it in Excel, let it calculate, and save it before 
 
 ## Where your data stays
 
-Your spreadsheets are read and stored on your computer. Clario goes online only to look for new versions and download them, and you can turn that off. [Updates and your data](/docs/clario/updates-and-data/) has the folder and what uninstalling keeps.
+Your spreadsheets are read and stored on your computer. Clario goes online only to look for new versions and download them, and you can turn that off. [Updates and your data](/clario/updates-and-data/) has the folder and what uninstalling keeps.

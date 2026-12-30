@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/nextjs-laravel-template/add-login/
 project: nextjs-laravel-template
 title: "Add login with Sanctum"
 nav: "Add login"
@@ -8,7 +9,7 @@ description: "Fill in the login placeholders of the template: a users table, reg
 
 ## Before you start
 
-[Start a project](/docs/nextjs-laravel-template/#start-a-project) and [choose a database](/docs/nextjs-laravel-template/#choose-a-database) first. This guide uses login with a cookie, which fits a website and its own API. The browser keeps the cookie, so your code never handles a token.
+[Start a project](/nextjs-laravel-template/#start-a-project) and [choose a database](/nextjs-laravel-template/#choose-a-database) first. This guide uses login with a cookie, which fits a website and its own API. The browser keeps the cookie, so your code never handles a token.
 
 The example `.env` already has the right local values for `SANCTUM_STATEFUL_DOMAINS`, `SESSION_DOMAIN` and `CORS_ALLOWED_ORIGINS`.
 

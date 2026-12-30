@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/clario/fix-a-problem/
 project: clario
 title: "Fix a problem in Clario"
 nav: "Fix a problem"
@@ -14,7 +15,7 @@ description: "What the messages in Clario mean, what to try, and what to send wh
 
 **"Clario stopped responding".** Close it and open it again. Your saved sessions are kept.
 
-**The setup or the app was blocked.** An antivirus may stop a program that is not code-signed yet. [Check the download](/docs/clario/install/#check-the-download-first) before you allow it. Do not turn the antivirus off.
+**The setup or the app was blocked.** An antivirus may stop a program that is not code-signed yet. [Check the download](/clario/install/#check-the-download-first) before you allow it. Do not turn the antivirus off.
 
 ## A file is not accepted
 
@@ -32,7 +33,7 @@ description: "What the messages in Clario mean, what to try, and what to send wh
 
 **"Confirm the header row and first data row".** Open **Row setup** and confirm every source.
 
-**"Invalid number value" or "Invalid currency value".** One cell in a number field cannot be read. The message has the file and row. [Numbers it can read](/docs/clario/rules/#numbers-it-can-read) shows the formats.
+**"Invalid number value" or "Invalid currency value".** One cell in a number field cannot be read. The message has the file and row. [Numbers it can read](/clario/rules/#numbers-it-can-read) shows the formats.
 
 **"The preview is out of date".** You changed the sheet or a row number. Click **Refresh preview**, then confirm again.
 

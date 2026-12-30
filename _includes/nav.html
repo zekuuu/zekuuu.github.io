@@ -11,7 +11,7 @@ It is in the HTML once. On small screens site.js moves it into the menu.
 <summary>{{ nav_g.name }}{% include icon.html name='chevron' %}</summary>
 <ul>
 {%- for nav_p in nav_items -%}
-{%- assign nav_root = '/docs/' | append: nav_p.slug | append: '/' -%}
+{%- assign nav_root = '/' | append: nav_p.slug | append: '/' -%}
 {%- assign nav_docs = site.docs | where: 'project', nav_p.slug | sort: 'order' -%}
 {%- capture nav_kids -%}
 {%- if nav_docs.size > 1 -%}

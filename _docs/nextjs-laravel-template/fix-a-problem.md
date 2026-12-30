@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/nextjs-laravel-template/fix-a-problem/
 project: nextjs-laravel-template
 title: "Fix a problem in the Laravel template"
 nav: "Fix a problem"
@@ -16,11 +17,11 @@ description: "The errors you are most likely to meet with the Next.js and Larave
 
 ## The database
 
-**"Database connection [] not configured".** `DB_CONNECTION` in `server/.env` is empty. [Choose a database](/docs/nextjs-laravel-template/#choose-a-database).
+**"Database connection [] not configured".** `DB_CONNECTION` in `server/.env` is empty. [Choose a database](/nextjs-laravel-template/#choose-a-database).
 
 **"Unable to open database file".** With SQLite, delete the line `DB_DATABASE=` from `server/.env`, and make an empty file named `database.sqlite` in `server/database`.
 
-**"Nothing to migrate".** This is right. The template has no tables yet. [Add login](/docs/nextjs-laravel-template/add-login/) makes the first one.
+**"Nothing to migrate".** This is right. The template has no tables yet. [Add login](/nextjs-laravel-template/add-login/) makes the first one.
 
 ## The client cannot reach the API
 

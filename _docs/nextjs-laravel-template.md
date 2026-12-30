@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/nextjs-laravel-template/
 project: nextjs-laravel-template
 title: "Next.js + Laravel template"
 order: 0
@@ -57,7 +58,7 @@ POST  /api/v1/login
 POST  /api/v1/logout
 ```
 
-The register, login and logout routes are placeholders. [Add login](/docs/nextjs-laravel-template/add-login/) fills them in. The [reference](/docs/nextjs-laravel-template/reference/) shows what each one answers today.
+The register, login and logout routes are placeholders. [Add login](/nextjs-laravel-template/add-login/) fills them in. The [reference](/nextjs-laravel-template/reference/) shows what each one answers today.
 
 ## Where things go
 
@@ -70,4 +71,4 @@ The register, login and logout routes are placeholders. [Add login](/docs/nextjs
 
 ## Put it online
 
-The client can go on Vercel. Laravel needs a host that runs PHP, such as Laravel Forge, Render, Railway or Fly.io. Change every localhost value to your real addresses, and set `NEXT_PUBLIC_API_URL` with `/api/v1` at the end. Turn off `APP_DEBUG`, and set the other values in the [reference](/docs/nextjs-laravel-template/reference/#settings-of-the-server).
+The client can go on Vercel. Laravel needs a host that runs PHP, such as Laravel Forge, Render, Railway or Fly.io. Change every localhost value to your real addresses, and set `NEXT_PUBLIC_API_URL` with `/api/v1` at the end. Turn off `APP_DEBUG`, and set the other values in the [reference](/nextjs-laravel-template/reference/#settings-of-the-server).

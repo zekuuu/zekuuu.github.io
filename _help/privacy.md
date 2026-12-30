@@ -29,4 +29,4 @@ A link to another site, such as GitHub or my portfolio, takes you to a place wit
 
 ## The projects
 
-This page is about the docs site only. Each project handles data in its own way. For Clario, read [updates and your data](/docs/clario/updates-and-data/).
+This page is about the docs site only. Each project handles data in its own way. For Clario, read [updates and your data](/clario/updates-and-data/).

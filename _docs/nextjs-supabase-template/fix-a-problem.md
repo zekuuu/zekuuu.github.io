@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/nextjs-supabase-template/fix-a-problem/
 project: nextjs-supabase-template
 title: "Fix a problem in the Supabase template"
 nav: "Fix a problem"
@@ -16,9 +17,9 @@ description: "The errors you are most likely to meet with the Next.js and Supaba
 
 ## Login does not work
 
-**The login page is blank.** The template leaves it empty. [Add login](/docs/nextjs-supabase-template/add-login/) fills it in.
+**The login page is blank.** The template leaves it empty. [Add login](/nextjs-supabase-template/add-login/) fills it in.
 
-**People see `/dashboard` without signing in.** The folder name does not protect it. Add the check from [Protect a page](/docs/nextjs-supabase-template/add-login/#4-protect-a-page).
+**People see `/dashboard` without signing in.** The folder name does not protect it. Add the check from [Protect a page](/nextjs-supabase-template/add-login/#4-protect-a-page).
 
 **An email link opens the wrong site.** Add your address, with `/auth/callback`, to the redirect URLs in Supabase Auth. Your live site and `localhost` each need their own.
 

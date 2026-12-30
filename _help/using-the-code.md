@@ -9,7 +9,7 @@ The first page of each project shows its label beside "Code". The file named `LI
 
 ## Open source
 
-You may use, change, share and sell what you build with it. For the MIT license, which the two Next.js templates use, you must keep the license text and the copyright line with the parts you copy. [Where Were We](/docs/where-were-we/) uses MIT No Attribution, so there you do not have to keep anything. The code comes without a warranty.
+You may use, change, share and sell what you build with it. For the MIT license, which the two Next.js templates use, you must keep the license text and the copyright line with the parts you copy. [Where Were We](/where-were-we/) uses MIT No Attribution, so there you do not have to keep anything. The code comes without a warranty.
 
 ## Open to read only
 

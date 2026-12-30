@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/
 layout: default
 title: Docs for my projects
 ---
@@ -29,7 +30,7 @@ title: Docs for my projects
   <ul class="rows">
     {%- for p in items %}
     <li>
-      <h3><a href="{{ '/docs/' | append: p.slug | append: '/' | relative_url }}">{{ p.name }}</a></h3>
+      <h3><a href="{{ '/' | append: p.slug | append: '/' | relative_url }}">{{ p.name }}</a></h3>
       <p class="row-line">{{ p.line }}</p>
       <p class="row-meta">{% include badge.html p=p %}<span class="label">{{ p.year }}{% if p.team %} · {{ p.role }}{% endif %}</span></p>
     </li>

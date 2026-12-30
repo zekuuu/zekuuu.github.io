@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/clario/rules/
 project: clario
 title: "Rules and field types"
 nav: "Rules and fields"

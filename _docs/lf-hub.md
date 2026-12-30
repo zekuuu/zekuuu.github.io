@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/lf-hub/
 project: lf-hub
 title: "LF Hub"
 order: 0

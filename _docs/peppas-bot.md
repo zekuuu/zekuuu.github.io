@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/peppas-bot/
 project: peppas-bot
 title: "Peppa’s Shoppe bot"
 order: 0

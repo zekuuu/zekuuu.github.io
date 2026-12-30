@@ -145,7 +145,7 @@ def self_test():
         assert not rules_for("open", "", guide(text))
     assert rules_for("view", '  download: "x"', []) and rules_for("private", '  repo: "a/b"', []) and rules_for("", "", [])
     assert rules_for("private", "", guide("https://github.com/a/b"))
-    app = '  repo: "a/b"\n  start: "x"\n  start_url: "/docs/a/"\n  installer: "App_VERSION-setup.exe"\n'
+    app = '  repo: "a/b"\n  start: "x"\n  start_url: "/a/"\n  installer: "App_VERSION-setup.exe"\n'
     exe = RELEASE_FILE
     for text in ["## Install it", f"```bat\n{exe} /S\n```", "```text\n%LOCALAPPDATA%\\App\\data\n```"]:
         assert not rules_for("view", app, guide(text)), f"false alarm: {text}"

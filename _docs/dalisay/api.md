@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/dalisay/api/
 project: dalisay
 title: "The Dalisay API"
 nav: "API"
@@ -79,4 +80,4 @@ These begin with `/admin`.
 | `/student/dashboard` | Read the overview |
 | `/student/schedule` | See their class schedule |
 
-Some of these are listed but fail. See [what does not work](/docs/dalisay/#what-does-not-work).
+Some of these are listed but fail. See [what does not work](/dalisay/#what-does-not-work).

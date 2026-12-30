@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/clario/install/
 project: clario
 title: "Install Clario on Windows"
 nav: "Install"

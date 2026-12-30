@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/ctb-ui/
 project: ctb-ui
 title: "Capture The Block"
 order: 0

@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/clario/compare-files/
 project: clario
 title: "Compare spreadsheets"
 nav: "Compare files"
@@ -48,7 +49,7 @@ For each rule, choose how Clario pairs the rows and how closely the values must 
 | Allow a small number difference | Numbers within the gap you allow |
 | Allow a small amount difference | Amounts within the gap you allow |
 
-[Rules and field types](/docs/clario/rules/) explains every setting.
+[Rules and field types](/clario/rules/) explains every setting.
 
 Clario does not guess at misspelled words. "Bond paper" and "Band paper" will be listed as different.
 
@@ -58,7 +59,7 @@ Results are grouped by rule and marked high, medium or low. Each one shows both 
 
 ## 6. Save the report
 
-Click **Export report**, then **Create PDF report**, for a PDF with the summary and every discrepancy. The [session](/docs/clario/sessions-and-reports/) is saved too, so you can open it later.
+Click **Export report**, then **Create PDF report**, for a PDF with the summary and every discrepancy. The [session](/clario/sessions-and-reports/) is saved too, so you can open it later.
 
 ## If something does not work
 
@@ -68,4 +69,4 @@ Click **Export report**, then **Create PDF report**, for a PDF with the summary 
 
 **Almost every row is different.** The rows are probably paired the wrong way. Check the pairing first, before the strictness.
 
-There is more in [Fix a problem](/docs/clario/fix-a-problem/).
+There is more in [Fix a problem](/clario/fix-a-problem/).

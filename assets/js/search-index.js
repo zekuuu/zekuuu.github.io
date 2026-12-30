@@ -6,7 +6,7 @@ sitemap: false
 window.DOCS_INDEX=[
 {%- for d in all -%}
 {%- assign p = site.data.projects | where: 'slug', d.project | first -%}
-{%- assign root = '/docs/' | append: d.project | append: '/' -%}
+{%- assign root = '/' | append: d.project | append: '/' -%}
 {%- assign parts = d.content | markdownify | split: '<h2 id="' -%}
 {"t":{{ d.title | jsonify }},"p":{% if d.collection == 'help' %}"Help"{% else %}{{ p.name | jsonify }}{% endif %},"u":{{ d.url | jsonify }},"d":{{ d.description | jsonify }},"r":{% if d.url == root %}1{% else %}0{% endif %},"s":[
 {%- for part in parts -%}

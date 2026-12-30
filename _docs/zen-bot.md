@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/zen-bot/
 project: zen-bot
 title: "Zen Bot"
 order: 0

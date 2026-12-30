@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/nextjs-supabase-template/add-login/
 project: nextjs-supabase-template
 title: "Add login with Supabase"
 nav: "Add login"
@@ -8,7 +9,7 @@ description: "Turn the empty login page of the template into a working one: sign
 
 ## Before you start
 
-[Start a project](/docs/nextjs-supabase-template/#start-a-project) and connect it to Supabase first. In the Supabase dashboard, open **Authentication** and add one user with an email and a password, so you have an account to try.
+[Start a project](/nextjs-supabase-template/#start-a-project) and connect it to Supabase first. In the Supabase dashboard, open **Authentication** and add one user with an email and a password, so you have an account to try.
 
 ## 1. Keep the session fresh
 

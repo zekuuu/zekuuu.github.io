@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/clario/sessions-and-reports/
 project: clario
 title: "Sessions and reports"
 order: 4

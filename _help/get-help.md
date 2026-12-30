@@ -8,7 +8,7 @@ description: "Where to write, what to include so I can help you faster, and what
 ## Before you write
 
 1. Search these docs for the exact error message.
-2. Look for the page "Fix a problem" in the project's part of the sidebar. [Clario](/docs/clario/fix-a-problem/), [Where Were We](/docs/where-were-we/fix-a-problem/), the [Supabase template](/docs/nextjs-supabase-template/fix-a-problem/) and the [Laravel template](/docs/nextjs-laravel-template/fix-a-problem/) have one.
+2. Look for the page "Fix a problem" in the project's part of the sidebar. [Clario](/clario/fix-a-problem/), [Where Were We](/where-were-we/fix-a-problem/), the [Supabase template](/nextjs-supabase-template/fix-a-problem/) and the [Laravel template](/nextjs-laravel-template/fix-a-problem/) have one.
 3. Check the status of the project. An archived one may not be fixed.
 
 ## Where to write

@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/planpal/
 project: planpal
 title: "PlanPal"
 order: 0

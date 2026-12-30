@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/namethat/
 project: namethat
 title: "NameThat"
 order: 0

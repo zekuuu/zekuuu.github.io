@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/pollen-panic/
 project: pollen-panic
 title: "Pollen Panic"
 order: 0

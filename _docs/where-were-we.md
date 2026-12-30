@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/where-were-we/
 project: where-were-we
 title: "Where Were We"
 order: 0
@@ -59,7 +60,7 @@ Work as you always do. The agent reads the memory first, asks what is unclear, d
 | Fill in empty pages | "Fill in the pages from this", with your document |
 | Move to another agent | Open the project there and ask "Where were we?" |
 
-You can also run [the commands](/docs/where-were-we/reference/#commands) yourself.
+You can also run [the commands](/where-were-we/reference/#commands) yourself.
 
 ## Which agents it works with
 
@@ -68,7 +69,7 @@ You can also run [the commands](/docs/where-were-we/reference/#commands) yoursel
 | Claude Code | By itself | Yes |
 | GitHub Copilot | By itself | No |
 | Codex, Grok Build (was Cursor), Devin Desktop (was Windsurf) and others that read `AGENTS.md` | By itself | No |
-| Gemini CLI | After [one setting](https://geminicli.com/docs/cli/gemini-md/) | No |
+| Gemini CLI | After [one setting](https://geminicli.com/cli/gemini-md/) | No |
 | Any other agent that can open your files | Say "Read AGENTS.md first" | No |
 
 A reminder shows Claude Code where you left off when a session starts, and sends it back once if it changed files without a log. The other agents have only the written rules to follow.

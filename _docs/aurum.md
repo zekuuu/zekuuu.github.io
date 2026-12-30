@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/aurum/
 project: aurum
 title: "Aurum"
 order: 0

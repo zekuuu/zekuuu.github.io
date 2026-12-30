@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/where-were-we/fix-a-problem/
 project: where-were-we
 title: "Fix a problem in Where Were We"
 nav: "Fix a problem"
@@ -6,7 +7,7 @@ order: 2
 description: "The messages you are most likely to see from Where Were We and its kb tool, and what to do about each one."
 ---
 
-On this page, `kb` is short for `node` and [the path of the tool](/docs/where-were-we/reference/#commands).
+On this page, `kb` is short for `node` and [the path of the tool](/where-were-we/reference/#commands).
 
 ## Setup does not work
 
@@ -18,7 +19,7 @@ On this page, `kb` is short for `node` and [the path of the tool](/docs/where-we
 
 **"Unknown time zone".** Use a full name, such as `Europe/Paris`.
 
-**"This knowledge base is already set up."** Setup runs only once. To get a newer version, [update it](/docs/where-were-we/#update-it) instead.
+**"This knowledge base is already set up."** Setup runs only once. To get a newer version, [update it](/where-were-we/#update-it) instead.
 
 **A hook error in Claude Code right after setup.** The open session still looks for the old folder name. Start a new session.
 
@@ -26,7 +27,7 @@ On this page, `kb` is short for `node` and [the path of the tool](/docs/where-we
 
 ## The agent does not use the memory
 
-**It does not read the rules.** Say "Read AGENTS.md first". Gemini CLI needs [one setting](https://geminicli.com/docs/cli/gemini-md/) to do it by itself.
+**It does not read the rules.** Say "Read AGENTS.md first". Gemini CLI needs [one setting](https://geminicli.com/cli/gemini-md/) to do it by itself.
 
 **It forgets to write a log.** Only Claude Code gets a reminder. With another agent, ask for the log, or run `kb check` before you commit.
 

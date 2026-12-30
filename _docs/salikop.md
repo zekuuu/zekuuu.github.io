@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/salikop/
 project: salikop
 title: "Salikop"
 order: 0

@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/clario/updates-and-data/
 project: clario
 title: "Updates and your data"
 nav: "Updates and data"

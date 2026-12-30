@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/bubble-sort-dashboard/
 project: bubble-sort-dashboard
 title: "Bubble sort dashboard"
 order: 0

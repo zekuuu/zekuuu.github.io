@@ -25,7 +25,7 @@ kramdown:
 collections:
   docs:
     output: true
-    permalink: /docs/:path/
+    permalink: /:path/
   help:
     output: true
     permalink: /help/:path/
@@ -41,6 +41,7 @@ defaults:
     values: { sitemap: false }
 
 plugins:
+  - jekyll-redirect-from
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-include-cache

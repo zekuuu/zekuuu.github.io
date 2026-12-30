@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- assign p = site.data.projects | where: 'slug', page.project | first -%}
-{%- assign root = '/docs/' | append: page.project | append: '/' -%}
+{%- assign root = '/' | append: page.project | append: '/' -%}
 <main id="main" class="doc-main" tabindex="-1">
 <article>
     <div class="doc-head">

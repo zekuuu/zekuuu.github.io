@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/nextjs-supabase-template/
 project: nextjs-supabase-template
 title: "Next.js + Supabase template"
 order: 0
@@ -63,7 +64,7 @@ For a local Supabase, use `npm run supabase:init` and then `npm run supabase:sta
 
 ## What is not included
 
-There is no finished login. The pages are empty, and the ones for signed-in people are open to everyone until you add a check. [Add login](/docs/nextjs-supabase-template/add-login/) does both.
+There is no finished login. The pages are empty, and the ones for signed-in people are open to everyone until you add a check. [Add login](/nextjs-supabase-template/add-login/) does both.
 
 ## Put it online
 

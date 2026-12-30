@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/stitchybot/
 project: stitchybot
 title: "StitchyBot"
 order: 0

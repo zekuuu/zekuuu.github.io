@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/nextjs-laravel-template/reference/
 project: nextjs-laravel-template
 title: "Commands, settings and API"
 nav: "Reference"

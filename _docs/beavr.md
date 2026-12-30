@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/beavr/
 project: beavr
 title: "Beavr"
 order: 0

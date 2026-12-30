@@ -1,4 +1,5 @@
 ---
+redirect_from: /docs/kokconnect/
 project: kokconnect
 title: "KokConnect"
 order: 0
