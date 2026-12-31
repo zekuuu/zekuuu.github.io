@@ -263,6 +263,7 @@ details[open] > summary .icon, .nav-toggle[aria-expanded="true"] .icon { transfo
 .facts dt { margin-bottom: .35rem; color: var(--ink-muted); }
 .tags { display: flex; flex-wrap: wrap; gap: .375rem; }
 .facts dd { font-size: .9375rem; font-weight: 500; line-height: 1.4; }
+.facts dd a { display: inline-flex; align-items: center; gap: .2em; }
 .facts-wide { grid-column: 1 / -1; border-top: 1px solid var(--line-soft); }
 @media (min-width: 640px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .code-note { max-width: 58ch; margin-top: 1rem; color: var(--ink-muted); font-size: .9375rem; }
